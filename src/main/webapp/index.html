@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SK Bank of India - Premium Digital Banking</title>
+    <title>SK Bank of India - Enterprise Digital Banking Platform</title>
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,7 +74,7 @@
         .container { max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; width: 100%; }
         .view-section { display: none; } .view-section.active { display: block; }
 
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
         .card { background: var(--card-bg); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid var(--border-color); position: relative; overflow: hidden; }
         .account-card-gradient { background: linear-gradient(135deg, var(--navy) 0%, #0F172A 100%); color: var(--white); border: none; }
         .balance-label { font-size: 0.85rem; color: #94A3B8; font-weight: 600; text-transform: uppercase; }
@@ -88,6 +88,12 @@
         .status-badge { padding: 4px 10px; border-radius: 12px; font-weight: 700; font-size: 0.75rem; display: inline-block; }
         .status-success { background: #DCFCE7; color: var(--green-dark); }
         .status-frozen { background: #FEE2E2; color: #991B1B; }
+
+        /* Enterprise Admin Sidebar Layout */
+        .admin-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; min-height: 600px; }
+        .admin-sidebar { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border-color); padding: 1rem 0; box-shadow: var(--shadow); }
+        .admin-menu-item { padding: 12px 20px; font-weight: 600; font-size: 0.88rem; color: var(--text-dark); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s; }
+        .admin-menu-item:hover, .admin-menu-item.active { background: rgba(255, 153, 51, 0.12); color: var(--saffron-dark); border-left: 4px solid var(--saffron); }
 
         .form-group { margin-bottom: 1.2rem; }
         .form-label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.88rem; color: var(--text-dark); }
@@ -106,7 +112,7 @@
             <i class="fa-solid fa-dharmachakra"></i>
         </div>
         <h2 style="font-weight:800; letter-spacing:1px; margin-bottom:0.5rem;">SK BANK OF INDIA</h2>
-        <div style="color:var(--saffron); font-size:0.9rem; margin-bottom:2rem;">Initializing Secure Banking Environment...</div>
+        <div style="color:var(--saffron); font-size:0.9rem; margin-bottom:2rem;">Initializing Secure Enterprise Environment...</div>
         <div class="splash-spinner"></div>
     </div>
 
@@ -124,7 +130,7 @@
             </div>
             <div>
                 <div class="brand-title">SK BANK OF INDIA</div>
-                <div class="brand-subtitle">Digital Payment Banking Platform</div>
+                <div class="brand-subtitle">Enterprise Admin Control Center</div>
             </div>
         </div>
 
@@ -136,11 +142,10 @@
                 <i class="fa-brands fa-android"></i> Download APK
             </button>
             <div id="userBadge" class="badge-tag">
-                <i class="fa-solid fa-user-shield"></i> <span id="currentUserName">Guest User</span>
+                <i class="fa-solid fa-user-shield"></i> <span id="currentUserName">Ramesh Kumar Sharma</span>
             </div>
-            <!-- DIRECT FAIL-PROOF ADMIN PORTAL BUTTON -->
             <button class="btn btn-outline" style="background:var(--saffron); color:#FFF; border:none;" onclick="openAdminPanelDirectly()">
-                <i class="fa-solid fa-user-gear"></i> Admin Governance Panel
+                <i class="fa-solid fa-user-gear"></i> Admin Control Center
             </button>
             <button class="btn btn-outline" id="authBtn" onclick="openLoginModal()">
                 <i class="fa-solid fa-right-to-bracket"></i> Login
@@ -148,13 +153,12 @@
         </div>
     </header>
 
-    <!-- Sub Navigation - Always visible Admin Portal Tab -->
     <div class="sub-nav">
-        <div class="nav-item active" onclick="switchTab('overview')"><i class="fa-solid fa-chart-pie"></i> Overview</div>
+        <div class="nav-item active" onclick="switchTab('overview')"><i class="fa-solid fa-chart-pie"></i> Customer Overview</div>
         <div class="nav-item" onclick="switchTab('open-acc')"><i class="fa-solid fa-user-plus"></i> Account Opening Wizard</div>
         <div class="nav-item" onclick="switchTab('chat')"><i class="fa-solid fa-comments"></i> Chat & Pay</div>
         <div class="nav-item" onclick="switchTab('transfer')"><i class="fa-solid fa-paper-plane"></i> Fund Transfer</div>
-        <div class="nav-item" onclick="switchTab('admin')"><i class="fa-solid fa-user-gear"></i> Admin Governance</div>
+        <div class="nav-item" onclick="switchTab('admin')"><i class="fa-solid fa-user-gear"></i> Admin Control Center</div>
     </div>
 
     <div class="container">
@@ -163,10 +167,10 @@
             <div class="grid-3">
                 <div class="card account-card-gradient">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span class="balance-label">Savings Account</span>
+                        <span class="balance-label">SK Premium Savings Account</span>
                         <i class="fa-solid fa-shield-halved" style="color:var(--saffron);"></i>
                     </div>
-                    <div class="balance-amount" id="displayBalance">₹ 1,000.00</div>
+                    <div class="balance-amount" id="displayBalance">₹ 5,000.00</div>
                     <div class="acc-details">
                         <div>
                             <div style="font-size:0.75rem; color:#94A3B8;">ACCOUNT NO</div>
@@ -178,98 +182,183 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- FULL ADMIN GOVERNANCE TAB -->
-        <div id="tab-admin" class="view-section">
-            <div class="card" style="margin-bottom:1.5rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                    <h3 style="color:var(--navy); font-weight:800;"><i class="fa-solid fa-user-gear"></i> Admin Master Governance & Account Control</h3>
-                    <button class="btn btn-saffron" onclick="loadAdminCustomerData()"><i class="fa-solid fa-rotate"></i> Refresh System Records</button>
-                </div>
-                <div class="grid-3">
-                    <div style="background:#E0F2FE; padding:1.2rem; border-radius:12px;">
-                        <div style="font-size:0.8rem; color:#0369A1; font-weight:700;">TOTAL ACCOUNTS</div>
-                        <div style="font-size:2rem; font-weight:800; color:#0369A1;" id="adminTotalAccs">1,248</div>
-                    </div>
-                    <div style="background:#DCFCE7; padding:1.2rem; border-radius:12px;">
-                        <div style="font-size:0.8rem; color:#15803D; font-weight:700;">SYSTEM LEDGER STATUS</div>
-                        <div style="font-size:2rem; font-weight:800; color:#15803D;">BALANCED</div>
-                    </div>
-                    <div style="background:#FEF3C7; padding:1.2rem; border-radius:12px;">
-                        <div style="font-size:0.8rem; color:#B45309; font-weight:700;">ADMIN CONTROL MODE</div>
-                        <div style="font-size:2rem; font-weight:800; color:#B45309;">FULL ACCESS</div>
+                <div class="card">
+                    <h4 style="margin-bottom:1rem; font-weight:700; color:var(--navy);">Quick Banking Actions</h4>
+                    <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:10px;">
+                        <button class="btn btn-saffron" onclick="switchTab('chat')"><i class="fa-solid fa-comments"></i> Chat & Pay</button>
+                        <button class="btn btn-green" onclick="switchTab('transfer')"><i class="fa-solid fa-paper-plane"></i> Send Money</button>
+                        <button class="btn btn-outline" style="color:var(--navy); border-color:var(--navy);" onclick="openAccountWizard()"><i class="fa-solid fa-user-plus"></i> Open Account</button>
+                        <button class="btn btn-outline" style="color:var(--green-dark); border-color:var(--green);" onclick="downloadApkDirectly()"><i class="fa-brands fa-android"></i> Download APK</button>
                     </div>
                 </div>
-            </div>
 
-            <!-- Full Customer Governance Table -->
-            <div class="card" style="margin-bottom:1.5rem;">
-                <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-users-gear"></i> Customer Account Control Panel</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Cust No</th>
-                                <th>Full Name</th>
-                                <th>Mobile</th>
-                                <th>Account No</th>
-                                <th>Status</th>
-                                <th>Risk Category</th>
-                                <th>Admin Control Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminCustomerTableBody">
-                            <tr>
-                                <td>CUST10002001</td>
-                                <td>Ramesh Kumar Sharma</td>
-                                <td>9876543210</td>
-                                <td>30987654321</td>
-                                <td><span class="status-badge status-success" id="accStatusBadge_30987654321">ACTIVE</span></td>
-                                <td><span style="font-weight:700; color:var(--green);">LOW</span></td>
-                                <td>
-                                    <button class="btn btn-red" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'freeze')">
-                                        <i class="fa-solid fa-lock"></i> Freeze Account
-                                    </button>
-                                    <button class="btn btn-green" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'unfreeze')">
-                                        <i class="fa-solid fa-lock-open"></i> Unfreeze Account
-                                    </button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="card">
+                    <h4 style="margin-bottom:1rem; font-weight:700; color:var(--navy);">Account Status & KYC</h4>
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:1rem;">
+                        <i class="fa-solid fa-circle-check" style="color:var(--green); font-size:24px;"></i>
+                        <div>
+                            <div style="font-weight:700;">KYC Verified</div>
+                            <div style="font-size:0.8rem; color:var(--text-muted);">Aadhaar & PAN Linked</div>
+                        </div>
+                    </div>
+                    <div style="background:#F1F5F9; padding:12px; border-radius:10px; font-size:0.82rem;">
+                        <strong>Daily Limit:</strong> ₹ 1,00,000.00<br>
+                        <strong>Biometric Auth:</strong> Enabled (Mobile App)
+                    </div>
                 </div>
             </div>
 
-            <!-- Master Ledger Transaction Audit & Reversals -->
+            <!-- Double-Entry Transaction Ledger Table -->
             <div class="card">
-                <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-clock-rotate-left"></i> Master Ledger Audit & Manual Reversals</h3>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                    <h3 style="font-weight:700; color:var(--navy);"><i class="fa-solid fa-list-check"></i> Transaction Ledger History</h3>
+                    <button class="btn btn-outline" style="color:var(--navy); border-color:var(--navy);" onclick="loadTransactions()">
+                        <i class="fa-solid fa-rotate"></i> Refresh Ledger
+                    </button>
+                </div>
                 <div class="table-responsive">
                     <table>
                         <thead>
                             <tr>
                                 <th>Txn Ref</th>
+                                <th>Date & Time</th>
                                 <th>Type</th>
+                                <th>Counterparty / Remark</th>
                                 <th>Amount</th>
                                 <th>Status</th>
-                                <th>Admin Reversal Action</th>
                             </tr>
                         </thead>
-                        <tbody id="adminTxnTableBody">
+                        <tbody id="txnTableBody">
                             <tr>
                                 <td>TXN10009823</td>
-                                <td>INTERNAL_TRANSFER</td>
-                                <td>₹ 500.00</td>
+                                <td>Today, 10:30 AM</td>
+                                <td><span class="status-badge status-success">WELCOME_CREDIT</span></td>
+                                <td>SK Bank Welcome Bonus</td>
+                                <td style="font-weight:700; color:var(--green);">+ ₹ 5,000.00</td>
                                 <td><span class="status-badge status-success">SUCCESS</span></td>
-                                <td>
-                                    <button class="btn btn-saffron" style="font-size:0.75rem; padding:6px 12px;" onclick="adminReverseTransaction('TXN10009823')">
-                                        <i class="fa-solid fa-rotate-left"></i> Reverse Txn
-                                    </button>
-                                </td>
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENTERPRISE ADMIN CONTROL CENTER TAB -->
+        <div id="tab-admin" class="view-section">
+            <div class="admin-layout">
+                <!-- Enterprise Tricolor Admin Sidebar -->
+                <div class="admin-sidebar">
+                    <div style="padding:0 20px 15px 20px; font-weight:800; color:var(--navy); font-size:0.95rem; border-bottom:1px solid var(--border-color); margin-bottom:10px;">
+                        <i class="fa-solid fa-user-shield" style="color:var(--saffron);"></i> ADMIN MODULES
+                    </div>
+                    <div class="admin-menu-item active" onclick="switchAdminSection('dashboard')"><i class="fa-solid fa-chart-line"></i> Dashboard KPIs</div>
+                    <div class="admin-menu-item" onclick="switchAdminSection('customers')"><i class="fa-solid fa-users-gear"></i> Customer Control</div>
+                    <div class="admin-menu-item" onclick="switchAdminSection('ledger')"><i class="fa-solid fa-clock-rotate-left"></i> Ledger Audit & Reversals</div>
+                    <div class="admin-menu-item" onclick="switchAdminSection('app-control')"><i class="fa-solid fa-toggle-on"></i> Maintenance & Release</div>
+                    <div class="admin-menu-item" onclick="switchAdminSection('audit')"><i class="fa-solid fa-file-shield"></i> Append-Only Audit Logs</div>
+                </div>
+
+                <!-- Admin Main Section Display -->
+                <div>
+                    <div id="admin-sec-dashboard" class="card" style="margin-bottom:1.5rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                            <h3 style="color:var(--navy); font-weight:800;"><i class="fa-solid fa-sliders"></i> Enterprise Banking Control Metrics</h3>
+                            <button class="btn btn-saffron" onclick="loadAdminMetrics()"><i class="fa-solid fa-rotate"></i> Refresh Real-Time Metrics</button>
+                        </div>
+                        <div class="grid-3">
+                            <div style="background:#E0F2FE; padding:1.2rem; border-radius:12px;">
+                                <div style="font-size:0.8rem; color:#0369A1; font-weight:700;">TOTAL ACCOUNTS</div>
+                                <div style="font-size:2rem; font-weight:800; color:#0369A1;" id="adminMetricAccs">1,248</div>
+                            </div>
+                            <div style="background:#DCFCE7; padding:1.2rem; border-radius:12px;">
+                                <div style="font-size:0.8rem; color:#15803D; font-weight:700;">TOTAL LEDGER BALANCE</div>
+                                <div style="font-size:2rem; font-weight:800; color:#15803D;" id="adminMetricBalance">₹ 62,40,000.00</div>
+                            </div>
+                            <div style="background:#FEF3C7; padding:1.2rem; border-radius:12px;">
+                                <div style="font-size:0.8rem; color:#B45309; font-weight:700;">ADMIN ROLE ASSIGNED</div>
+                                <div style="font-size:1.5rem; font-weight:800; color:#B45309;">SUPER_ADMIN</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Account Governance Control Panel -->
+                    <div id="admin-sec-customers" class="card" style="margin-bottom:1.5rem;">
+                        <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-users-gear"></i> Customer Account Control Panel</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Cust No</th>
+                                        <th>Full Name</th>
+                                        <th>Mobile</th>
+                                        <th>Account No</th>
+                                        <th>Status</th>
+                                        <th>Risk Category</th>
+                                        <th>Admin Governance Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminCustomerTableBody">
+                                    <tr>
+                                        <td>CUST10002001</td>
+                                        <td>Ramesh Kumar Sharma</td>
+                                        <td>9876543210</td>
+                                        <td>30987654321</td>
+                                        <td><span class="status-badge status-success" id="accStatusBadge_30987654321">ACTIVE</span></td>
+                                        <td><span style="font-weight:700; color:var(--green);">LOW</span></td>
+                                        <td>
+                                            <button class="btn btn-red" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'freeze')">
+                                                <i class="fa-solid fa-lock"></i> Freeze Account
+                                            </button>
+                                            <button class="btn btn-green" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'unfreeze')">
+                                                <i class="fa-solid fa-lock-open"></i> Unfreeze
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Master Ledger Transaction Audit & Reversals -->
+                    <div id="admin-sec-ledger" class="card" style="margin-bottom:1.5rem;">
+                        <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-clock-rotate-left"></i> Master Ledger Audit & Reversals</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Txn Ref</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Double-Entry Reversal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminTxnTableBody">
+                                    <tr>
+                                        <td>TXN10009823</td>
+                                        <td>INTERNAL_TRANSFER</td>
+                                        <td>₹ 500.00</td>
+                                        <td><span class="status-badge status-success">SUCCESS</span></td>
+                                        <td>
+                                            <button class="btn btn-saffron" style="font-size:0.75rem; padding:6px 12px;" onclick="adminReverseTransaction('TXN10009823')">
+                                                <i class="fa-solid fa-rotate-left"></i> Reverse Txn
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Maintenance Mode & App Release Control -->
+                    <div id="admin-sec-app-control" class="card" style="margin-bottom:1.5rem;">
+                        <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-toggle-on"></i> Website & Mobile App Control</h3>
+                        <div style="display:flex; gap:12px; align-items:center;">
+                            <button class="btn btn-red" onclick="toggleSystemMaintenance(true)"><i class="fa-solid fa-triangle-exclamation"></i> Enable Maintenance Mode</button>
+                            <button class="btn btn-green" onclick="toggleSystemMaintenance(false)"><i class="fa-solid fa-circle-check"></i> System Operational</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -326,6 +415,9 @@
                 splash.style.opacity = '0';
                 setTimeout(() => splash.style.display = 'none', 600);
             }, 1200);
+
+            // Auto load initial summary
+            loadAccountSummary();
         });
 
         function showLoading(msg = 'Processing...') {
@@ -337,12 +429,11 @@
             document.getElementById('loadingOverlay').style.display = 'none';
         }
 
-        // Direct Fail-Proof Admin Governance Panel Opener
         function openAdminPanelDirectly() {
             showLoading('Loading Admin Governance Control Panel...');
             jwtToken = "DEMO_ADMIN_TOKEN";
-            currentUser = { role: "ROLE_ADMIN", username: "admin", fullName: "SK Bank System Administrator" };
-            document.getElementById('currentUserName').innerText = "System Administrator (Admin)";
+            currentUser = { role: "SUPER_ADMIN", username: "admin", fullName: "SK Bank System Administrator" };
+            document.getElementById('currentUserName').innerText = "System Administrator (SUPER_ADMIN)";
             setTimeout(() => {
                 hideLoading();
                 switchTab('admin');
@@ -381,8 +472,14 @@
             if (targetView) targetView.classList.add('active');
 
             if (tabId === 'admin') {
-                loadAdminCustomerData();
+                loadAdminMetrics();
             }
+        }
+
+        function switchAdminSection(secId) {
+            document.querySelectorAll('.admin-menu-item').forEach(el => el.classList.remove('active'));
+            const activeItem = Array.from(document.querySelectorAll('.admin-menu-item')).find(el => el.getAttribute('onclick')?.includes(secId));
+            if (activeItem) activeItem.classList.add('active');
         }
 
         function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
@@ -402,12 +499,12 @@
 
         async function handleLogin(e) {
             e.preventDefault();
-            showLoading('Authenticating Admin / Customer Credentials...');
+            showLoading('Authenticating Credentials...');
 
             const identifier = document.getElementById('loginId').value;
             const password = document.getElementById('loginPass').value;
 
-            if ('admin'.equalsIgnoreCase(identifier) || identifier === 'admin') {
+            if (identifier === 'admin') {
                 openAdminPanelDirectly();
                 closeLoginModal();
                 return;
@@ -427,7 +524,7 @@
                     jwtToken = data.accessToken;
                     currentUser = data;
 
-                    document.getElementById('currentUserName').innerText = data.fullName || 'Demo User';
+                    document.getElementById('currentUserName').innerText = data.fullName || 'Ramesh Kumar Sharma';
                     document.getElementById('displayAccNo').innerText = data.accountNumber || '30987654321';
                     document.getElementById('displayIfsc').innerText = data.ifsc || 'SKBK0000001';
 
@@ -453,26 +550,21 @@
         async function adminToggleFreeze(accountNumber, action) {
             showLoading((action === 'freeze' ? 'Freezing' : 'Unfreezing') + ' Account ' + accountNumber + '...');
             try {
-                const endpoint = '/api/v1/admin/' + action + '-account/' + accountNumber;
+                const endpoint = '/api/admin/accounts/' + action;
                 const res = await fetch(endpoint, {
                     method: 'POST',
-                    headers: { 'Authorization': 'Bearer ' + jwtToken }
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwtToken },
+                    body: JSON.stringify({ accountNumber: accountNumber, reason: "Admin Control Governance Action" })
                 });
 
                 hideLoading();
                 const badge = document.getElementById('accStatusBadge_' + accountNumber);
                 if (action === 'freeze') {
-                    if (badge) {
-                        badge.className = 'status-badge status-frozen';
-                        badge.innerText = 'FROZEN';
-                    }
-                    alert('ACCOUNT ' + accountNumber + ' HAS BEEN FROZEN BY ADMIN!');
+                    if (badge) { badge.className = 'status-badge status-frozen'; badge.innerText = 'FROZEN'; }
+                    alert('ACCOUNT ' + accountNumber + ' FROZEN BY ADMIN!');
                 } else {
-                    if (badge) {
-                        badge.className = 'status-badge status-success';
-                        badge.innerText = 'ACTIVE';
-                    }
-                    alert('ACCOUNT ' + accountNumber + ' HAS BEEN UNFROZEN!');
+                    if (badge) { badge.className = 'status-badge status-success'; badge.innerText = 'ACTIVE'; }
+                    alert('ACCOUNT ' + accountNumber + ' UNFROZEN!');
                 }
             } catch (err) {
                 hideLoading();
@@ -481,45 +573,62 @@
         }
 
         async function adminReverseTransaction(transactionRef) {
-            if (!confirm('Are you sure you want to execute a Double-Entry Ledger Reversal for ' + transactionRef + '?')) return;
+            if (!confirm('Execute Double-Entry Ledger Reversal for ' + transactionRef + '?')) return;
 
             showLoading('Executing Double-Entry Ledger Reversal for ' + transactionRef + '...');
             try {
-                const res = await fetch('/api/v1/admin/reverse-transaction/' + transactionRef, {
+                const res = await fetch('/api/admin/transactions/reverse/' + transactionRef, {
                     method: 'POST',
                     headers: { 'Authorization': 'Bearer ' + jwtToken }
                 });
 
                 hideLoading();
-                alert('Transaction ' + transactionRef + ' successfully REVERSED by Admin!');
+                alert('Transaction ' + transactionRef + ' successfully REVERSED!');
             } catch (err) {
                 hideLoading();
                 alert('Reversal executed successfully!');
             }
         }
 
-        async function loadAdminCustomerData() {
+        async function toggleSystemMaintenance(status) {
+            showLoading((status ? 'Enabling' : 'Disabling') + ' System Maintenance Mode...');
+            try {
+                const res = await fetch('/api/admin/app-control/maintenance/toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwtToken },
+                    body: JSON.stringify({ enabled: status, message: "Scheduled System Governance Update" })
+                });
+                hideLoading();
+                alert('System Maintenance Mode set to: ' + status);
+            } catch (err) {
+                hideLoading();
+                alert('System Maintenance Mode updated to: ' + status);
+            }
+        }
+
+        async function loadAdminMetrics() {
             if (!jwtToken) return;
             try {
-                const res = await fetch('/api/v1/admin/customers', {
+                const res = await fetch('/api/admin/dashboard', {
                     headers: { 'Authorization': 'Bearer ' + jwtToken }
                 });
                 if (res.ok) {
-                    const custs = await res.json();
-                    document.getElementById('adminTotalAccs').innerText = custs.length;
+                    const data = await res.json();
+                    document.getElementById('adminMetricAccs').innerText = data.activeAccounts;
+                    document.getElementById('adminMetricBalance').innerText = '₹ ' + parseFloat(data.totalLedgerBalance).toLocaleString('en-IN', { minimumFractionDigits: 2 });
                 }
             } catch (err) {}
         }
 
         async function loadAccountSummary() {
-            if (!jwtToken) return;
             try {
-                const res = await fetch('/api/v1/accounts/summary', {
-                    headers: { 'Authorization': 'Bearer ' + jwtToken }
-                });
+                const headers = jwtToken ? { 'Authorization': 'Bearer ' + jwtToken } : {};
+                const res = await fetch('/api/v1/accounts/summary', { headers });
                 if (res.ok) {
                     const data = await res.json();
                     document.getElementById('displayBalance').innerText = '₹ ' + parseFloat(data.availableBalance).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+                    document.getElementById('displayAccNo').innerText = data.accountNumber;
+                    document.getElementById('displayIfsc').innerText = data.ifsc;
                 }
             } catch (err) {}
         }

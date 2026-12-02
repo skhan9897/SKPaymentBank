@@ -29,6 +29,7 @@ public class AdminController {
     private final TransactionRepository transactionRepository;
     private final BankDirectoryRepository bankDirectoryRepository;
     private final KycRecordRepository kycRecordRepository;
+    private final AdminUserRepository adminUserRepository;
     private final LedgerService ledgerService;
 
     @Data
@@ -49,6 +50,40 @@ public class AdminController {
     @GetMapping("/customers")
     public ResponseEntity<List<Customer>> getAllCustomers() {
         return ResponseEntity.ok(customerRepository.findAll());
+    }
+
+    @GetMapping("/debug/accounts")
+    public ResponseEntity<?> debugGetAccountDetails() {
+        var customers = customerRepository.findAll();
+        var bankAccounts = bankAccountRepository.findAll();
+        var adminUsers = adminUserRepository.findAll();
+
+        return ResponseEntity.ok(Map.of(
+                "totalCustomers", customers.size(),
+                "customers", customers.stream().map(c -> Map.of(
+                        "id", c.getId(),
+                        "customerNumber", c.getCustomerNumber(),
+                        "mobile", c.getMobile(),
+                        "email", c.getEmail(),
+                        "fullName", c.getFullName(),
+                        "status", c.getStatus()
+                )).toList(),
+                "totalBankAccounts", bankAccounts.size(),
+                "bankAccounts", bankAccounts.stream().map(a -> Map.of(
+                        "id", a.getId(),
+                        "accountNumber", a.getAccountNumber(),
+                        "ifsc", a.getIfsc(),
+                        "type", a.getAccountType(),
+                        "balance", a.getAvailableBalance(),
+                        "status", a.getStatus()
+                )).toList(),
+                "totalAdmins", adminUsers.size(),
+                "admins", adminUsers.stream().map(u -> Map.of(
+                        "username", u.getUsername(),
+                        "email", u.getEmail(),
+                        "role", u.getRole()
+                )).toList()
+        ));
     }
 
     @PostMapping("/freeze-account/{accountNumber}")
