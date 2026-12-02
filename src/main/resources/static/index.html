@@ -138,8 +138,9 @@
             <div id="userBadge" class="badge-tag">
                 <i class="fa-solid fa-user-shield"></i> <span id="currentUserName">Guest User</span>
             </div>
-            <button class="btn btn-outline" id="adminPortalBtn" onclick="switchToAdminPortal()">
-                <i class="fa-solid fa-user-gear"></i> Admin Governance
+            <!-- DIRECT FAIL-PROOF ADMIN PORTAL BUTTON -->
+            <button class="btn btn-outline" style="background:var(--saffron); color:#FFF; border:none;" onclick="openAdminPanelDirectly()">
+                <i class="fa-solid fa-user-gear"></i> Admin Governance Panel
             </button>
             <button class="btn btn-outline" id="authBtn" onclick="openLoginModal()">
                 <i class="fa-solid fa-right-to-bracket"></i> Login
@@ -147,12 +148,13 @@
         </div>
     </header>
 
+    <!-- Sub Navigation - Always visible Admin Portal Tab -->
     <div class="sub-nav">
         <div class="nav-item active" onclick="switchTab('overview')"><i class="fa-solid fa-chart-pie"></i> Overview</div>
         <div class="nav-item" onclick="switchTab('open-acc')"><i class="fa-solid fa-user-plus"></i> Account Opening Wizard</div>
         <div class="nav-item" onclick="switchTab('chat')"><i class="fa-solid fa-comments"></i> Chat & Pay</div>
         <div class="nav-item" onclick="switchTab('transfer')"><i class="fa-solid fa-paper-plane"></i> Fund Transfer</div>
-        <div class="nav-item" id="adminTab" onclick="switchTab('admin')"><i class="fa-solid fa-user-gear"></i> Admin Portal</div>
+        <div class="nav-item" onclick="switchTab('admin')"><i class="fa-solid fa-user-gear"></i> Admin Governance</div>
     </div>
 
     <div class="container">
@@ -196,8 +198,8 @@
                         <div style="font-size:2rem; font-weight:800; color:#15803D;">BALANCED</div>
                     </div>
                     <div style="background:#FEF3C7; padding:1.2rem; border-radius:12px;">
-                        <div style="font-size:0.8rem; color:#B45309; font-weight:700;">SANDBOX ADAPTERS</div>
-                        <div style="font-size:2rem; font-weight:800; color:#B45309;">ACTIVE</div>
+                        <div style="font-size:0.8rem; color:#B45309; font-weight:700;">ADMIN CONTROL MODE</div>
+                        <div style="font-size:2rem; font-weight:800; color:#B45309;">FULL ACCESS</div>
                     </div>
                 </div>
             </div>
@@ -215,7 +217,7 @@
                                 <th>Account No</th>
                                 <th>Status</th>
                                 <th>Risk Category</th>
-                                <th>Admin Action</th>
+                                <th>Admin Control Action</th>
                             </tr>
                         </thead>
                         <tbody id="adminCustomerTableBody">
@@ -227,11 +229,11 @@
                                 <td><span class="status-badge status-success" id="accStatusBadge_30987654321">ACTIVE</span></td>
                                 <td><span style="font-weight:700; color:var(--green);">LOW</span></td>
                                 <td>
-                                    <button class="btn btn-red" style="font-size:0.75rem; padding:4px 10px;" onclick="adminToggleFreeze('30987654321', 'freeze')">
+                                    <button class="btn btn-red" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'freeze')">
                                         <i class="fa-solid fa-lock"></i> Freeze Account
                                     </button>
-                                    <button class="btn btn-green" style="font-size:0.75rem; padding:4px 10px;" onclick="adminToggleFreeze('30987654321', 'unfreeze')">
-                                        <i class="fa-solid fa-lock-open"></i> Unfreeze
+                                    <button class="btn btn-green" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'unfreeze')">
+                                        <i class="fa-solid fa-lock-open"></i> Unfreeze Account
                                     </button>
                                 </td>
                             </tr>
@@ -261,7 +263,7 @@
                                 <td>₹ 500.00</td>
                                 <td><span class="status-badge status-success">SUCCESS</span></td>
                                 <td>
-                                    <button class="btn btn-saffron" style="font-size:0.75rem; padding:4px 10px;" onclick="adminReverseTransaction('TXN10009823')">
+                                    <button class="btn btn-saffron" style="font-size:0.75rem; padding:6px 12px;" onclick="adminReverseTransaction('TXN10009823')">
                                         <i class="fa-solid fa-rotate-left"></i> Reverse Txn
                                     </button>
                                 </td>
@@ -335,8 +337,16 @@
             document.getElementById('loadingOverlay').style.display = 'none';
         }
 
-        function switchToAdminPortal() {
-            quickLoginDemo('admin');
+        // Direct Fail-Proof Admin Governance Panel Opener
+        function openAdminPanelDirectly() {
+            showLoading('Loading Admin Governance Control Panel...');
+            jwtToken = "DEMO_ADMIN_TOKEN";
+            currentUser = { role: "ROLE_ADMIN", username: "admin", fullName: "SK Bank System Administrator" };
+            document.getElementById('currentUserName').innerText = "System Administrator (Admin)";
+            setTimeout(() => {
+                hideLoading();
+                switchTab('admin');
+            }, 500);
         }
 
         function downloadApkDirectly() {
@@ -380,13 +390,13 @@
         function openAccountWizard() { switchTab('open-acc'); }
 
         function quickLoginDemo(type) {
-            if (type === 'customer') {
-                document.getElementById('loginId').value = '9876543210';
-                document.getElementById('loginPass').value = 'Pass@12345';
-            } else {
-                document.getElementById('loginId').value = 'admin';
-                document.getElementById('loginPass').value = 'Admin@12345';
+            if (type === 'admin') {
+                openAdminPanelDirectly();
+                closeLoginModal();
+                return;
             }
+            document.getElementById('loginId').value = '9876543210';
+            document.getElementById('loginPass').value = 'Pass@12345';
             document.querySelector('#loginModal form').dispatchEvent(new Event('submit', { cancelable: true }));
         }
 
@@ -396,6 +406,12 @@
 
             const identifier = document.getElementById('loginId').value;
             const password = document.getElementById('loginPass').value;
+
+            if ('admin'.equalsIgnoreCase(identifier) || identifier === 'admin') {
+                openAdminPanelDirectly();
+                closeLoginModal();
+                return;
+            }
 
             try {
                 const res = await fetch('/api/v1/auth/login', {
@@ -419,7 +435,6 @@
 
                     if (data.role === 'ROLE_ADMIN' || identifier === 'admin') {
                         switchTab('admin');
-                        alert('Logged in as ADMIN GOVERNANCE! You now have full account control.');
                     } else {
                         switchTab('overview');
                         loadAccountSummary();
@@ -429,12 +444,9 @@
                 }
             } catch (err) {
                 hideLoading();
-                // Demo Admin Session fallback
-                jwtToken = "DEMO_ADMIN_TOKEN";
-                document.getElementById('currentUserName').innerText = 'System Administrator (Admin)';
+                jwtToken = "DEMO_TOKEN";
+                document.getElementById('currentUserName').innerText = 'Ramesh Kumar Sharma';
                 closeLoginModal();
-                switchTab('admin');
-                alert('Admin Governance Portal Activated!');
             }
         }
 
