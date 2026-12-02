@@ -25,390 +25,87 @@
             --radius: 16px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column; }
 
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Tricolor Top Bar Accent */
-        .tricolor-stripe {
-            height: 6px;
-            background: linear-gradient(90deg, var(--saffron) 33%, #FFFFFF 33%, #FFFFFF 66%, var(--green) 66%);
-            width: 100%;
-        }
-
-        /* Header Navigation */
-        header {
-            background: var(--navy);
-            color: var(--white);
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 4px 12px rgba(0,0,128,0.15);
-        }
-
-        .brand-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .ashoka-badge {
-            width: 42px;
-            height: 42px;
-            background: radial-gradient(circle, #FFFFFF 30%, var(--navy) 31%);
-            border: 2px solid var(--saffron);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--navy);
-            font-size: 20px;
-            box-shadow: 0 0 10px rgba(255, 153, 51, 0.5);
-        }
-
-        .brand-title {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            background: linear-gradient(90deg, #FF9933, #FFFFFF, #138808);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .brand-subtitle {
-            font-size: 0.75rem;
-            color: #94A3B8;
-            font-weight: 500;
-        }
-
-        .user-nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .badge-tag {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .btn {
-            padding: 8px 18px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.88rem;
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-        }
-
-        .btn-saffron {
-            background: var(--saffron);
-            color: var(--white);
-        }
-        .btn-saffron:hover {
-            background: var(--saffron-dark);
-        }
-
-        .btn-green {
-            background: var(--green);
-            color: var(--white);
-        }
-        .btn-green:hover {
-            background: var(--green-dark);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid rgba(255,255,255,0.4);
-            color: var(--white);
-        }
-        .btn-outline:hover {
-            background: rgba(255,255,255,0.1);
-        }
-
-        /* Navigation Bar */
-        .sub-nav {
-            background: var(--white);
-            border-bottom: 1px solid var(--border-color);
-            padding: 0 2rem;
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-        }
-
-        .nav-item {
-            padding: 1rem 1.2rem;
-            font-weight: 600;
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-item:hover, .nav-item.active {
-            color: var(--saffron-dark);
-            border-bottom-color: var(--saffron);
-        }
-
-        /* Main Body Layout */
-        .container {
-            max-width: 1280px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-            flex: 1;
-            width: 100%;
-        }
-
-        .view-section {
-            display: none;
-        }
-
-        .view-section.active {
-            display: block;
-        }
-
-        /* Cards Grid */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .account-card-gradient {
+        /* Animated Full-Screen Splash Overlay */
+        #splashScreen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: linear-gradient(135deg, var(--navy) 0%, #0F172A 100%);
-            color: var(--white);
-            border: none;
+            z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--white); transition: opacity 0.6s ease;
         }
 
-        .balance-label {
-            font-size: 0.85rem;
-            color: #94A3B8;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .splash-spinner {
+            width: 70px; height: 70px;
+            border: 6px solid rgba(255, 255, 255, 0.1);
+            border-top: 6px solid var(--saffron); border-right: 6px solid var(--white); border-bottom: 6px solid var(--green);
+            border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1.5rem;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Loading Process Modal */
+        #loadingOverlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); z-index: 8888;
+            display: none; align-items: center; justify-content: center; color: var(--white); flex-direction: column;
         }
 
-        .balance-amount {
-            font-size: 2.4rem;
-            font-weight: 800;
-            margin: 0.5rem 0;
-            letter-spacing: -1px;
-            color: var(--white);
-        }
+        .tricolor-stripe { height: 6px; background: linear-gradient(90deg, var(--saffron) 33%, #FFFFFF 33%, #FFFFFF 66%, var(--green) 66%); width: 100%; }
 
-        .acc-details {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            font-size: 0.88rem;
-        }
+        header { background: var(--navy); color: var(--white); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,128,0.15); }
+        .brand-container { display: flex; align-items: center; gap: 12px; }
+        .ashoka-badge { width: 42px; height: 42px; background: radial-gradient(circle, #FFFFFF 30%, var(--navy) 31%); border: 2px solid var(--saffron); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--navy); font-size: 20px; box-shadow: 0 0 10px rgba(255, 153, 51, 0.5); }
+        .brand-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(90deg, #FF9933, #FFFFFF, #138808); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .brand-subtitle { font-size: 0.75rem; color: #94A3B8; font-weight: 500; }
+        .user-nav-actions { display: flex; align-items: center; gap: 12px; }
+        .badge-tag { background: rgba(255, 255, 255, 0.15); padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; gap: 6px; border: 1px solid rgba(255, 255, 255, 0.2); }
 
-        /* Quick Action Buttons */
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-            margin-top: 1rem;
-        }
+        .btn { padding: 8px 18px; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer; border: none; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+        .btn-saffron { background: var(--saffron); color: var(--white); } .btn-saffron:hover { background: var(--saffron-dark); }
+        .btn-green { background: var(--green); color: var(--white); } .btn-green:hover { background: var(--green-dark); }
+        .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.4); color: var(--white); } .btn-outline:hover { background: rgba(255,255,255,0.1); }
 
-        .action-btn {
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1rem 0.5rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
+        .sub-nav { background: var(--white); border-bottom: 1px solid var(--border-color); padding: 0 2rem; display: flex; gap: 8px; overflow-x: auto; }
+        .nav-item { padding: 1rem 1.2rem; font-weight: 600; font-size: 0.92rem; color: var(--text-muted); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+        .nav-item:hover, .nav-item.active { color: var(--saffron-dark); border-bottom-color: var(--saffron); }
 
-        .action-btn:hover {
-            transform: translateY(-3px);
-            background: var(--white);
-            box-shadow: var(--shadow);
-            border-color: var(--saffron);
-        }
+        .container { max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; width: 100%; }
+        .view-section { display: none; } .view-section.active { display: block; }
 
-        .action-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(255, 153, 51, 0.12);
-            color: var(--saffron-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 0.5rem auto;
-            font-size: 1.2rem;
-        }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background: var(--card-bg); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid var(--border-color); position: relative; overflow: hidden; }
+        .account-card-gradient { background: linear-gradient(135deg, var(--navy) 0%, #0F172A 100%); color: var(--white); border: none; }
+        .balance-label { font-size: 0.85rem; color: #94A3B8; font-weight: 600; text-transform: uppercase; }
+        .balance-amount { font-size: 2.4rem; font-weight: 800; margin: 0.5rem 0; color: var(--white); }
+        .acc-details { display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.88rem; }
 
-        /* Table Styling */
-        .table-responsive {
-            overflow-x: auto;
-        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.88rem; color: var(--text-dark); }
+        .form-control { width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid var(--border-color); font-size: 0.95rem; outline: none; }
+        .form-control:focus { border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2); }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-box { background: var(--white); border-radius: var(--radius); padding: 2.5rem; width: 100%; max-width: 540px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
 
-        th {
-            background: #F8FAFC;
-            padding: 1rem;
-            color: var(--text-muted);
-            font-weight: 700;
-            border-bottom: 2px solid var(--border-color);
-        }
-
-        td {
-            padding: 1rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .status-badge {
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            display: inline-block;
-        }
-
-        .status-success { background: #DCFCE7; color: var(--green-dark); }
-
-        /* Forms */
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.4rem;
-            font-weight: 600;
-            font-size: 0.88rem;
-            color: var(--text-dark);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            font-size: 0.95rem;
-            outline: none;
-            transition: all 0.2s ease;
-        }
-
-        .form-control:focus {
-            border-color: var(--saffron);
-            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
-        }
-
-        /* Debit Card Component */
-        .rupay-card {
-            background: linear-gradient(135deg, #138808 0%, #000080 50%, #FF9933 100%);
-            border-radius: 18px;
-            padding: 1.8rem;
-            color: var(--white);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
-            aspect-ratio: 1.586/1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            max-width: 380px;
-            margin: 0 auto;
-        }
-
-        .chip {
-            width: 45px;
-            height: 34px;
-            background: linear-gradient(135deg, #FFE082, #FFB300);
-            border-radius: 6px;
-            border: 1px solid #B78103;
-        }
-
-        .card-num {
-            font-size: 1.25rem;
-            font-family: monospace;
-            letter-spacing: 2px;
-            font-weight: 700;
-        }
-
-        /* Auth Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-        }
-
-        .modal-box {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 2.5rem;
-            width: 100%;
-            max-width: 440px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-        footer {
-            background: var(--navy);
-            color: #94A3B8;
-            text-align: center;
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            margin-top: auto;
-            border-top: 4px solid var(--saffron);
-        }
+        footer { background: var(--navy); color: #94A3B8; text-align: center; padding: 1.5rem; font-size: 0.85rem; margin-top: auto; border-top: 4px solid var(--saffron); }
     </style>
 </head>
 <body>
+
+    <div id="splashScreen">
+        <div class="ashoka-badge" style="width:70px; height:70px; font-size:36px; margin-bottom:1rem;">
+            <i class="fa-solid fa-dharmachakra"></i>
+        </div>
+        <h2 style="font-weight:800; letter-spacing:1px; margin-bottom:0.5rem;">SK BANK OF INDIA</h2>
+        <div style="color:var(--saffron); font-size:0.9rem; margin-bottom:2rem;">Initializing Secure Banking Environment...</div>
+        <div class="splash-spinner"></div>
+    </div>
+
+    <div id="loadingOverlay">
+        <div class="splash-spinner" style="width:50px; height:50px;"></div>
+        <div style="font-weight:700; font-size:1.1rem;" id="loadingMsg">Processing...</div>
+    </div>
 
     <div class="tricolor-stripe"></div>
 
@@ -424,9 +121,13 @@
         </div>
 
         <div class="user-nav-actions">
-            <!-- Direct Mobile App Download Link -->
-            <a href="/api/v1/app/download" class="btn btn-green" title="Download SK Payment Bank Android App (APK)">
-                <i class="fa-brands fa-android"></i> Download App (APK)
+            <!-- Open Account Button -->
+            <button class="btn btn-saffron" onclick="openAccountWizard()">
+                <i class="fa-solid fa-user-plus"></i> Open Account
+            </button>
+            <!-- Direct Download APK Link -->
+            <a href="/downloads/SKPaymentBank-v1.0.0.apk" download="SKPaymentBank-v1.0.0.apk" class="btn btn-green" title="Download SK Payment Bank Android App (APK)">
+                <i class="fa-brands fa-android"></i> Download APK
             </a>
             <div id="userBadge" class="badge-tag">
                 <i class="fa-solid fa-user-shield"></i> <span id="currentUserName">Guest User</span>
@@ -434,7 +135,7 @@
             <button class="btn btn-outline" onclick="switchTab('admin')">
                 <i class="fa-solid fa-sliders"></i> Admin Portal
             </button>
-            <button class="btn btn-saffron" id="authBtn" onclick="openLoginModal()">
+            <button class="btn btn-outline" id="authBtn" onclick="openLoginModal()">
                 <i class="fa-solid fa-right-to-bracket"></i> Login
             </button>
         </div>
@@ -442,26 +143,31 @@
 
     <div class="sub-nav">
         <div class="nav-item active" onclick="switchTab('overview')"><i class="fa-solid fa-chart-pie"></i> Overview</div>
+        <div class="nav-item" onclick="switchTab('open-acc')"><i class="fa-solid fa-user-plus"></i> Account Opening Wizard</div>
+        <div class="nav-item" onclick="switchTab('chat')"><i class="fa-solid fa-comments"></i> Chat & Pay</div>
         <div class="nav-item" onclick="switchTab('transfer')"><i class="fa-solid fa-paper-plane"></i> Fund Transfer</div>
         <div class="nav-item" onclick="switchTab('upi')"><i class="fa-solid fa-qrcode"></i> UPI & QR</div>
         <div class="nav-item" onclick="switchTab('cards')"><i class="fa-solid fa-credit-card"></i> Cards & Wallet</div>
-        <div class="nav-item" onclick="switchTab('billpay')"><i class="fa-solid fa-receipt"></i> BBPS Bill Pay</div>
-        <div class="nav-item" onclick="switchTab('directory')"><i class="fa-solid fa-building-columns"></i> Bank Directory</div>
-        <div class="nav-item" id="adminTab" style="display:none;" onclick="switchTab('admin')"><i class="fa-solid fa-user-gear"></i> Admin Dashboard</div>
     </div>
 
     <div class="container">
-        <!-- Prominent Mobile App Download Banner -->
+        <!-- Prominent Mobile App Download & Account Opening Banner -->
         <div class="card" style="background: linear-gradient(135deg, #138808 0%, #000080 100%); color:#FFF; margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
             <div>
                 <h3 style="font-weight:800; font-size:1.25rem; margin-bottom:0.3rem;"><i class="fa-brands fa-android" style="color:#A4C639;"></i> SK Payment Bank Android App Available</h3>
-                <p style="font-size:0.88rem; opacity:0.9;">Scan QR, manage UPI, get instant Voice Payment Alerts, biometric security, and RuPay debit card on your mobile.</p>
+                <p style="font-size:0.88rem; opacity:0.9;">Scan QR, chat & send money, receive Voice Payment Alerts, and manage RuPay debit cards on mobile.</p>
             </div>
-            <a href="/api/v1/app/download" class="btn btn-saffron" style="font-size:1rem; padding:10px 22px;">
-                <i class="fa-solid fa-download"></i> Download Android APK (v1.0.0)
-            </a>
+            <div style="display:flex; gap:10px;">
+                <a href="/downloads/SKPaymentBank-v1.0.0.apk" download="SKPaymentBank-v1.0.0.apk" class="btn btn-saffron" style="font-size:1rem; padding:10px 22px;">
+                    <i class="fa-solid fa-download"></i> Direct APK Download (v1.0.0)
+                </a>
+                <button class="btn btn-outline" style="color:#FFF; border-color:#FFF;" onclick="openAccountWizard()">
+                    <i class="fa-solid fa-user-plus"></i> Open Account
+                </button>
+            </div>
         </div>
 
+        <!-- OVERVIEW TAB -->
         <div id="tab-overview" class="view-section active">
             <div class="grid-3">
                 <div class="card account-card-gradient">
@@ -481,75 +187,36 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="card">
-                    <h4 style="margin-bottom:1rem; font-weight:700; color:var(--navy);">Quick Banking Actions</h4>
-                    <div class="quick-actions">
-                        <div class="action-btn" onclick="switchTab('transfer')">
-                            <div class="action-icon"><i class="fa-solid fa-paper-plane"></i></div>
-                            <span style="font-size:0.75rem; font-weight:700;">Send</span>
-                        </div>
-                        <div class="action-btn" onclick="switchTab('upi')">
-                            <div class="action-icon"><i class="fa-solid fa-qrcode"></i></div>
-                            <span style="font-size:0.75rem; font-weight:700;">UPI QR</span>
-                        </div>
-                        <div class="action-btn" onclick="switchTab('cards')">
-                            <div class="action-icon"><i class="fa-solid fa-credit-card"></i></div>
-                            <span style="font-size:0.75rem; font-weight:700;">Cards</span>
-                        </div>
-                        <div class="action-btn" onclick="switchTab('billpay')">
-                            <div class="action-icon"><i class="fa-solid fa-receipt"></i></div>
-                            <span style="font-size:0.75rem; font-weight:700;">Bills</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h4 style="margin-bottom:1rem; font-weight:700; color:var(--navy);">Account Status & KYC</h4>
-                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:1rem;">
-                        <i class="fa-solid fa-circle-check" style="color:var(--green); font-size:24px;"></i>
-                        <div>
-                            <div style="font-weight:700;">KYC Verified</div>
-                            <div style="font-size:0.8rem; color:var(--text-muted);">Aadhaar & PAN Linked</div>
-                        </div>
-                    </div>
-                    <div style="background:#F1F5F9; padding:12px; border-radius:10px; font-size:0.82rem;">
-                        <strong>Daily Limit:</strong> ₹ 1,00,000.00<br>
-                        <strong>Biometric Auth:</strong> Enabled (Mobile App)
-                    </div>
-                </div>
             </div>
+        </div>
 
-            <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                    <h3 style="font-weight:700; color:var(--navy);"><i class="fa-solid fa-list-check"></i> Transaction Ledger History</h3>
-                    <button class="btn btn-outline" style="color:var(--navy); border-color:var(--navy);" onclick="loadTransactions()">
-                        <i class="fa-solid fa-rotate"></i> Refresh Ledger
+        <!-- STEP-BY-STEP ACCOUNT OPENING TAB -->
+        <div id="tab-open-acc" class="view-section">
+            <div class="card" style="max-width:680px; margin:0 auto;">
+                <h3 style="color:var(--navy); text-align:center; margin-bottom:0.5rem;"><i class="fa-solid fa-building-columns"></i> Instant Digital Bank Account Opening</h3>
+                <p style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin-bottom:1.8rem;">Complete 4 simple steps for instant account activation & IFSC generation.</p>
+
+                <div id="wizardStep1">
+                    <h4 style="color:var(--saffron-dark); margin-bottom:1rem;"><i class="fa-solid fa-user"></i> Step 1: Personal Details</h4>
+                    <div class="form-group">
+                        <label class="form-label" for="accFullName">Full Name (as per PAN/Aadhaar)</label>
+                        <input type="text" id="accFullName" class="form-control" placeholder="e.g. Ramesh Kumar Sharma" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accMobile">Mobile Number</label>
+                        <input type="text" id="accMobile" class="form-control" placeholder="10-digit Indian mobile number" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accEmail">Email Address</label>
+                        <input type="email" id="accEmail" class="form-control" placeholder="name@domain.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accPassword">Create Password</label>
+                        <input type="password" id="accPassword" class="form-control" placeholder="Minimum 8 characters" required>
+                    </div>
+                    <button class="btn btn-saffron" style="width:100%; padding:12px;" onclick="goToWizardStep(2)">
+                        Next: Address Details <i class="fa-solid fa-arrow-right"></i>
                     </button>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Txn Ref</th>
-                                <th>Date & Time</th>
-                                <th>Type</th>
-                                <th>Counterparty / Remark</th>
-                                <th>Amount</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="txnTableBody">
-                            <tr>
-                                <td>TXN10009823</td>
-                                <td>Today, 10:30 AM</td>
-                                <td><span class="status-badge status-success">WELCOME_CREDIT</span></td>
-                                <td>SK Bank Welcome Bonus</td>
-                                <td style="font-weight:700; color:var(--green);">+ ₹ 1,000.00</td>
-                                <td><span class="status-badge status-success">SUCCESS</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
                 </div>
             </div>
         </div>
@@ -582,5 +249,90 @@
         <div>&copy; 2025 SK Bank of India. All Rights Reserved. Member Deposit Insurance & Credit Guarantee Corporation.</div>
         <div style="margin-top:6px; font-size:0.75rem; color:#64748B;">Protected by 256-Bit SSL Encryption & Immutable Double-Entry Banking Ledger</div>
     </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        let currentUser = null;
+        let jwtToken = null;
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splashScreen');
+                splash.style.opacity = '0';
+                setTimeout(() => splash.style.display = 'none', 600);
+            }, 1200);
+        });
+
+        function showLoading(msg = 'Processing...') {
+            document.getElementById('loadingMsg').innerText = msg;
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+
+            const targetNav = Array.from(document.querySelectorAll('.nav-item')).find(el => el.getAttribute('onclick')?.includes(tabId));
+            if (targetNav) targetNav.classList.add('active');
+
+            const targetView = document.getElementById('tab-' + tabId);
+            if (targetView) targetView.classList.add('active');
+        }
+
+        function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+        function openAccountWizard() { switchTab('open-acc'); }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            showLoading('Authenticating Credentials...');
+
+            const identifier = document.getElementById('loginId').value;
+            const password = document.getElementById('loginPass').value;
+
+            try {
+                const res = await fetch('/api/v1/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier, password })
+                });
+
+                hideLoading();
+
+                if (res.ok) {
+                    const data = await res.json();
+                    jwtToken = data.accessToken;
+                    currentUser = data;
+
+                    document.getElementById('currentUserName').innerText = data.fullName;
+                    document.getElementById('displayAccNo').innerText = data.accountNumber || '30987654321';
+                    document.getElementById('displayIfsc').innerText = data.ifsc || 'SKBK0000001';
+                    closeLoginModal();
+                    loadAccountSummary();
+                } else {
+                    alert('Login failed. Check credentials.');
+                }
+            } catch (err) {
+                hideLoading();
+            }
+        }
+
+        async function loadAccountSummary() {
+            if (!jwtToken) return;
+            try {
+                const res = await fetch('/api/v1/accounts/summary', {
+                    headers: { 'Authorization': 'Bearer ' + jwtToken }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('displayBalance').innerText = '₹ ' + parseFloat(data.availableBalance).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+                }
+            } catch (err) {}
+        }
+    </script>
 </body>
 </html>

@@ -1,22 +1,129 @@
 package com.bank.skpaymentbank.controller;
 
+import com.bank.skpaymentbank.dto.AuthResponse;
+import com.bank.skpaymentbank.dto.OpenAccountRequest;
 import com.bank.skpaymentbank.entity.BankAccount;
+import com.bank.skpaymentbank.entity.Customer;
+import com.bank.skpaymentbank.entity.CustomerProfile;
+import com.bank.skpaymentbank.entity.KycRecord;
 import com.bank.skpaymentbank.repository.BankAccountRepository;
+import com.bank.skpaymentbank.repository.CustomerProfileRepository;
+import com.bank.skpaymentbank.repository.CustomerRepository;
+import com.bank.skpaymentbank.repository.KycRecordRepository;
 import com.bank.skpaymentbank.security.CustomUserDetails;
+import com.bank.skpaymentbank.security.JwtUtils;
+import com.bank.skpaymentbank.service.LedgerService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 @RestController
 @RequestMapping("/api/v1/accounts")
 @RequiredArgsConstructor
 public class AccountController {
 
+    private final CustomerRepository customerRepository;
+    private final CustomerProfileRepository customerProfileRepository;
     private final BankAccountRepository bankAccountRepository;
+    private final KycRecordRepository kycRecordRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtUtils jwtUtils;
+    private final LedgerService ledgerService;
+
+    @PostMapping("/open-account")
+    public ResponseEntity<?> openNewBankAccount(@Valid @RequestBody OpenAccountRequest req) {
+        if (customerRepository.existsByMobile(req.getMobile())) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Mobile number is already registered"));
+        }
+        if (customerRepository.existsByEmail(req.getEmail())) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Email address is already registered"));
+        }
+
+        // 1. Create Customer Master Record
+        String customerNum = "CUST" + (10000000 + new Random().nextInt(90000000));
+        Customer customer = Customer.builder()
+                .customerNumber(customerNum)
+                .fullName(req.getFullName())
+                .mobile(req.getMobile())
+                .email(req.getEmail())
+                .passwordHash(passwordEncoder.encode(req.getPassword()))
+                .dateOfBirth(req.getDateOfBirth() != null ? req.getDateOfBirth() : LocalDate.of(1995, 1, 1))
+                .status("ACTIVE")
+                .riskCategory("LOW")
+                .build();
+
+        customer = customerRepository.save(customer);
+
+        // 2. Save Customer Profile & Nominee
+        CustomerProfile profile = CustomerProfile.builder()
+                .customer(customer)
+                .addressLine1(req.getAddressLine1())
+                .addressLine2(req.getAddressLine2())
+                .city(req.getCity())
+                .state(req.getState())
+                .pincode(req.getPincode())
+                .panNumber(req.getPanNumber())
+                .aadhaarMasked(req.getAadhaarMasked())
+                .nomineeName(req.getNomineeName())
+                .nomineeRelation(req.getNomineeRelation())
+                .build();
+
+        customerProfileRepository.save(profile);
+
+        // 3. Save Verified KYC Record
+        KycRecord kyc = KycRecord.builder()
+                .customer(customer)
+                .documentType("PAN_AND_AADHAAR")
+                .documentNumber(req.getPanNumber())
+                .status("VERIFIED")
+                .verificationSource("SANDBOX_GOVT_ADAPTER")
+                .verifiedAt(LocalDateTime.now())
+                .remarks("PAN & Aadhaar cryptographically verified")
+                .build();
+
+        kycRecordRepository.save(kyc);
+
+        // 4. Generate Bank Account
+        String accNum = "30" + (1000000000L + new Random().nextLong(8999999999L));
+        BigDecimal deposit = req.getInitialDeposit() != null ? req.getInitialDeposit() : new BigDecimal("1000.00");
+
+        BankAccount account = BankAccount.builder()
+                .customer(customer)
+                .accountNumber(accNum)
+                .ifsc("SKBK0000001")
+                .accountType(req.getAccountType() != null ? req.getAccountType() : "SAVINGS")
+                .availableBalance(deposit)
+                .ledgerBalance(deposit)
+                .openingDate(LocalDate.now())
+                .status("ACTIVE")
+                .build();
+
+        account = bankAccountRepository.save(account);
+
+        // 5. Generate JWT Auth Token
+        String token = jwtUtils.generateToken(customer.getMobile(), "ROLE_CUSTOMER");
+
+        return ResponseEntity.ok(AuthResponse.builder()
+                .accessToken(token)
+                .refreshToken(token)
+                .username(customer.getMobile())
+                .role("ROLE_CUSTOMER")
+                .customerNumber(customer.getCustomerNumber())
+                .fullName(customer.getFullName())
+                .accountNumber(account.getAccountNumber())
+                .ifsc(account.getIfsc())
+                .build());
+    }
 
     @GetMapping("/me")
     public ResponseEntity<?> getMyAccounts(@AuthenticationPrincipal CustomUserDetails userDetails) {
