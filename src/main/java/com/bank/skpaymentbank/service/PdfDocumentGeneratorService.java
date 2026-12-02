@@ -52,8 +52,8 @@ public class PdfDocumentGeneratorService {
                "<div class='detail-row'><span class='label'>Date & Time</span><span class='value'>" + formattedDate + "</span></div>" +
                "<div class='detail-row'><span class='label'>Sender Name</span><span class='value'>Ramesh Kumar Sharma</span></div>" +
                "<div class='detail-row'><span class='label'>Sender Account</span><span class='value'>XXXXXXX" + (senderAcc != null ? senderAcc.getAccountNumber().substring(Math.max(0, senderAcc.getAccountNumber().length() - 4)) : "321") + "</span></div>" +
-               "<div class='detail-row'><span class='label'>Receiver Name</span><span class='value'>" + (tx.getCounterpartyName() != null ? tx.getCounterpartyName() : "Verified Counterparty") + "</span></div>" +
-               "<div class='detail-row'><span class='label'>Receiver Account / VPA</span><span class='value'>" + (tx.getCounterpartyAccount() != null ? tx.getCounterpartyAccount() : "XXXXXXX5678") + "</span></div>" +
+               "<div class='detail-row'><span class='label'>Receiver Name</span><span class='value'>" + (tx.getExternalCounterpartyName() != null ? tx.getExternalCounterpartyName() : "Verified Counterparty") + "</span></div>" +
+               "<div class='detail-row'><span class='label'>Receiver Account / VPA</span><span class='value'>" + (tx.getExternalAccountNumber() != null ? tx.getExternalAccountNumber() : "XXXXXXX5678") + "</span></div>" +
                "<div class='detail-row'><span class='label'>Payment Mode</span><span class='value'>" + tx.getTransactionType() + "</span></div>" +
                "<div class='qr-box'><p>Verification ID: <strong>" + verificationId + "</strong></p><p>Scan to verify authenticity at skpaymentbank.onrender.com</p></div>" +
                "</div>" +

@@ -37,8 +37,8 @@ public class DocumentController {
                 .transactionRef(transactionId)
                 .amount(new BigDecimal("5000.00"))
                 .transactionType("IMPS")
-                .counterpartyName("Verified Partner Merchant")
-                .counterpartyAccount("XXXXXXX5678")
+                .externalCounterpartyName("Verified Partner Merchant")
+                .externalAccountNumber("XXXXXXX5678")
                 .status("SUCCESS")
                 .build());
 
@@ -53,8 +53,8 @@ public class DocumentController {
                 .transactionRef(transactionId)
                 .amount(new BigDecimal("5000.00"))
                 .transactionType("IMPS")
-                .counterpartyName("Verified Partner Merchant")
-                .counterpartyAccount("XXXXXXX5678")
+                .externalCounterpartyName("Verified Partner Merchant")
+                .externalAccountNumber("XXXXXXX5678")
                 .status("SUCCESS")
                 .build());
 

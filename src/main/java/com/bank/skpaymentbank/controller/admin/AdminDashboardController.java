@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
@@ -36,19 +37,20 @@ public class AdminDashboardController {
 
         long totalTxns = transactionRepository.count();
 
-        return ResponseEntity.ok(Map.of(
-                "totalCustomers", totalCustomers,
-                "activeCustomers", totalCustomers,
-                "pendingKyc", pendingKyc,
-                "activeAccounts", totalAccounts,
-                "totalLedgerBalance", totalLedgerBalance,
-                "totalAvailableBalance", totalLedgerBalance,
-                "todayTxnVolume", totalTxns,
-                "todayTxnValue", totalLedgerBalance,
-                "activeBanks", totalBanks,
-                "providerDowntime", 0,
-                "applicationHealth", "UP",
-                "systemLedgerStatus", "BALANCED"
-        ));
+        Map<String, Object> metrics = new LinkedHashMap<>();
+        metrics.put("totalCustomers", totalCustomers);
+        metrics.put("activeCustomers", totalCustomers);
+        metrics.put("pendingKyc", pendingKyc);
+        metrics.put("activeAccounts", totalAccounts);
+        metrics.put("totalLedgerBalance", totalLedgerBalance);
+        metrics.put("totalAvailableBalance", totalLedgerBalance);
+        metrics.put("todayTxnVolume", totalTxns);
+        metrics.put("todayTxnValue", totalLedgerBalance);
+        metrics.put("activeBanks", totalBanks);
+        metrics.put("providerDowntime", 0);
+        metrics.put("applicationHealth", "UP");
+        metrics.put("systemLedgerStatus", "BALANCED");
+
+        return ResponseEntity.ok(metrics);
     }
 }
