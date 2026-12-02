@@ -5,7 +5,7 @@ VALUES ('CUST10002001', '9876543210', 'demo@skbank.com', '$2a$10$8.UnVuG9HHgffUD
 
 SET @demo_cust_id = LAST_INSERT_ID();
 
-INSERT INTO customer_profiles (customer_id, address_line1, city, state, pincode, panNumber, aadhaar_masked)
+INSERT INTO customer_profiles (customer_id, address_line1, city, state, pincode, pan_number, aadhaar_masked)
 VALUES (@demo_cust_id, 'Flat 402, Green Enclave', 'Mumbai', 'Maharashtra', '400001', 'ABCDE1234F', '9876 5432 1098');
 
 INSERT INTO bank_accounts (customer_id, account_number, ifsc, account_type, currency, status, available_balance, ledger_balance, opening_date)
