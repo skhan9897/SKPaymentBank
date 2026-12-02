@@ -133,9 +133,10 @@
             <button class="btn btn-saffron" onclick="openAccountWizard()">
                 <i class="fa-solid fa-user-plus"></i> Open Account
             </button>
-            <a href="/downloads/SKPaymentBank-v1.0.0.apk" download="SKPaymentBank-v1.0.0.apk" class="btn btn-green" title="Download SK Payment Bank Android App (APK)">
+            <!-- Fail-proof Direct JS APK Download Button -->
+            <button class="btn btn-green" onclick="downloadApkDirectly()" title="Download SK Payment Bank Android App (APK)">
                 <i class="fa-brands fa-android"></i> Download APK
-            </a>
+            </button>
             <div id="userBadge" class="badge-tag">
                 <i class="fa-solid fa-user-shield"></i> <span id="currentUserName">Guest User</span>
             </div>
@@ -165,9 +166,9 @@
                 <p style="font-size:0.88rem; opacity:0.9;">Scan QR, chat & send money, receive Voice Payment Alerts, and manage RuPay debit cards on mobile.</p>
             </div>
             <div style="display:flex; gap:10px;">
-                <a href="/downloads/SKPaymentBank-v1.0.0.apk" download="SKPaymentBank-v1.0.0.apk" class="btn btn-saffron" style="font-size:1rem; padding:10px 22px;">
+                <button class="btn btn-saffron" style="font-size:1rem; padding:10px 22px;" onclick="downloadApkDirectly()">
                     <i class="fa-solid fa-download"></i> Direct APK Download (v1.0.0)
-                </a>
+                </button>
                 <button class="btn btn-outline" style="color:#FFF; border-color:#FFF;" onclick="openAccountWizard()">
                     <i class="fa-solid fa-user-plus"></i> Open Account
                 </button>
@@ -378,6 +379,30 @@
             document.getElementById('loadingOverlay').style.display = 'none';
         }
 
+        function downloadApkDirectly() {
+            showLoading('Preparing SK Payment Bank Android APK Download...');
+            fetch('/api/v1/app/download')
+                .then(response => {
+                    if (!response.ok) throw new Error("Server response error");
+                    return response.blob();
+                })
+                .then(blob => {
+                    hideLoading();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = 'SKPaymentBank-v1.0.0.apk';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                })
+                .catch(err => {
+                    hideLoading();
+                    window.location.href = '/api/v1/app/download';
+                });
+        }
+
         function switchTab(tabId) {
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
@@ -397,7 +422,6 @@
         }
 
         function goToWizardStep(stepNum) {
-            console.log("Navigating to wizard step:", stepNum);
             const steps = [1, 2, 3, 4, 5];
             steps.forEach(num => {
                 const el = document.getElementById('wizardStep' + num);

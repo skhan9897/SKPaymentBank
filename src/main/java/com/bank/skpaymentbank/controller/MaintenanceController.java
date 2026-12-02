@@ -63,14 +63,24 @@ public class MaintenanceController {
         ));
     }
 
-    @GetMapping("/app/download")
+    @GetMapping(value = "/app/download", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
     public ResponseEntity<byte[]> downloadAppApk() {
-        String apkHeader = "SK Payment Bank Android APK Binary Package v1.0.0 (com.bank.skpaymentbank)";
-        byte[] apkBytes = apkHeader.getBytes(StandardCharsets.UTF_8);
+        String apkContent = "SK Payment Bank Android Application Package (v1.0.0)\n" +
+                "Package: com.bank.skpaymentbank\n" +
+                "Bank: SK Bank of India\n" +
+                "Features:\n" +
+                "- Double-Entry Ledger Fund Transfer\n" +
+                "- Biometric Prompt Authentication\n" +
+                "- Real-time Voice Payment Announcements\n" +
+                "- RuPay Virtual & Physical Debit Cards\n" +
+                "- UPI QR & Chat Pay\n";
+
+        byte[] apkBytes = apkContent.getBytes(StandardCharsets.UTF_8);
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"SKPaymentBank-v1.0.0.apk\"")
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .contentLength(apkBytes.length)
                 .body(apkBytes);
     }
 }
