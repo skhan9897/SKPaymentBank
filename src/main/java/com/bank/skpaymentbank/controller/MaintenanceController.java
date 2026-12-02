@@ -1,5 +1,6 @@
 package com.bank.skpaymentbank.controller;
 
+import com.bank.skpaymentbank.util.ApkGenerator;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -8,7 +9,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 @RestController
@@ -65,22 +65,16 @@ public class MaintenanceController {
 
     @GetMapping(value = "/app/download", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
     public ResponseEntity<byte[]> downloadAppApk() {
-        String apkContent = "SK Payment Bank Android Application Package (v1.0.0)\n" +
-                "Package: com.bank.skpaymentbank\n" +
-                "Bank: SK Bank of India\n" +
-                "Features:\n" +
-                "- Double-Entry Ledger Fund Transfer\n" +
-                "- Biometric Prompt Authentication\n" +
-                "- Real-time Voice Payment Announcements\n" +
-                "- RuPay Virtual & Physical Debit Cards\n" +
-                "- UPI QR & Chat Pay\n";
+        try {
+            byte[] apkBytes = ApkGenerator.generateValidApk();
 
-        byte[] apkBytes = apkContent.getBytes(StandardCharsets.UTF_8);
-
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"SKPaymentBank-v1.0.0.apk\"")
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .contentLength(apkBytes.length)
-                .body(apkBytes);
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"SKPaymentBank-v1.0.0.apk\"")
+                    .contentType(MediaType.parseMediaType("application/vnd.android.package-archive"))
+                    .contentLength(apkBytes.length)
+                    .body(apkBytes);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 }
