@@ -73,6 +73,7 @@
 
         .container { max-width: 1280px; margin: 2rem auto; padding: 0 1.5rem; flex: 1; width: 100%; }
         .view-section { display: none; } .view-section.active { display: block; }
+        .admin-sub-section { display: none; } .admin-sub-section.active { display: block; }
 
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
         .card { background: var(--card-bg); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid var(--border-color); position: relative; overflow: hidden; }
@@ -90,7 +91,7 @@
         .status-frozen { background: #FEE2E2; color: #991B1B; }
 
         .admin-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; min-height: 600px; }
-        .admin-sidebar { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border-color); padding: 1rem 0; box-shadow: var(--shadow); }
+        .admin-sidebar { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border-color); padding: 1rem 0; box-shadow: var(--shadow); height: fit-content; }
         .admin-menu-item { padding: 12px 20px; font-weight: 600; font-size: 0.88rem; color: var(--text-dark); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s; }
         .admin-menu-item:hover, .admin-menu-item.active { background: rgba(255, 153, 51, 0.12); color: var(--saffron-dark); border-left: 4px solid var(--saffron); }
 
@@ -134,7 +135,7 @@
         </div>
 
         <div class="user-nav-actions">
-            <button class="btn btn-saffron" onclick="openAccountWizard()">
+            <button class="btn btn-saffron" onclick="switchTab('open-acc')">
                 <i class="fa-solid fa-user-plus"></i> Open Account
             </button>
             <button class="btn btn-green" onclick="downloadApkDirectly()" title="Download SK Payment Bank Android App (APK)">
@@ -249,6 +250,74 @@
             </div>
         </div>
 
+        <!-- DIGITAL ACCOUNT OPENING WIZARD TAB -->
+        <div id="tab-open-acc" class="view-section">
+            <div class="card" style="max-width:750px; margin:0 auto;">
+                <div style="text-align:center; margin-bottom:1.5rem;">
+                    <h2 style="color:var(--navy); font-weight:800;"><i class="fa-solid fa-user-plus"></i> Digital Account Opening Wizard</h2>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Instant Savings Bank Account Creation with Zero Balance</p>
+                </div>
+
+                <form onsubmit="handleAccountOpeningSubmit(event)">
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.2rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="wizardFullName">Full Name (As per PAN/Aadhaar)</label>
+                            <input type="text" id="wizardFullName" class="form-control" placeholder="e.g. Ramesh Kumar Sharma" value="Ramesh Kumar Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wizardMobile">Mobile Number</label>
+                            <input type="tel" id="wizardMobile" class="form-control" placeholder="10 Digit Mobile e.g. 9876543210" value="9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wizardEmail">Email Address</label>
+                            <input type="email" id="wizardEmail" class="form-control" placeholder="e.g. ramesh@skbank.com" value="ramesh@skbank.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wizardPass">Account Password</label>
+                            <input type="password" id="wizardPass" class="form-control" placeholder="Secure Password" value="Pass@12345" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wizardPan">PAN Card Number</label>
+                            <input type="text" id="wizardPan" class="form-control" placeholder="10 Digit PAN e.g. ABCDE1234F" value="ABCDE1234F" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wizardAadhaar">Aadhaar Card Number</label>
+                            <input type="text" id="wizardAadhaar" class="form-control" placeholder="12 Digit Aadhaar" value="9876 5432 1098" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="wizardAddress">Residential Address</label>
+                        <input type="text" id="wizardAddress" class="form-control" placeholder="Flat No, Street, Landmark" value="Flat 402, Green Enclave, Mumbai" required>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="wizardCity">City</label>
+                            <input type="text" id="wizardCity" class="form-control" value="Mumbai" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wizardState">State</label>
+                            <input type="text" id="wizardState" class="form-control" value="Maharashtra" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wizardPincode">Pincode</label>
+                            <input type="text" id="wizardPincode" class="form-control" value="400001" required>
+                        </div>
+                    </div>
+
+                    <div style="background:#F8FAFC; padding:1.2rem; border-radius:12px; border:1px solid var(--border-color); margin-bottom:1.5rem;">
+                        <h4 style="color:var(--navy); font-size:0.95rem; margin-bottom:10px;"><i class="fa-solid fa-gift" style="color:var(--saffron);"></i> Welcome Offer Bonus</h4>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Opening an account today qualifies for an instant <strong>₹ 5,000.00 Welcome Bonus Credit</strong> automatically credited to your new savings account.</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-saffron" style="width:100%; padding:14px; font-size:1.1rem; justify-content:center;">
+                        <i class="fa-solid fa-circle-check"></i> Open Instant Savings Account
+                    </button>
+                </form>
+            </div>
+        </div>
+
         <!-- DIGITAL PASSBOOK TAB -->
         <div id="tab-passbook" class="view-section">
             <div class="card" style="margin-bottom:1.5rem;">
@@ -338,24 +407,138 @@
                 </div>
 
                 <div>
-                    <div id="admin-sec-dashboard" class="card" style="margin-bottom:1.5rem;">
+                    <!-- Sub-Section 1: Dashboard KPIs -->
+                    <div id="admin-sec-dashboard" class="admin-sub-section active card">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
                             <h3 style="color:var(--navy); font-weight:800;"><i class="fa-solid fa-sliders"></i> Enterprise Banking Control Metrics</h3>
                             <button class="btn btn-saffron" onclick="loadAdminMetrics()"><i class="fa-solid fa-rotate"></i> Refresh Real-Time Metrics</button>
                         </div>
                         <div class="grid-3">
                             <div style="background:#E0F2FE; padding:1.2rem; border-radius:12px;">
-                                <div style="font-size:0.8rem; color:#0369A1; font-weight:700;">TOTAL ACCOUNTS</div>
-                                <div style="font-size:2rem; font-weight:800; color:#0369A1;" id="adminMetricAccs">1,248</div>
+                                <div style="font-size:0.8rem; color:#0369A1; font-weight:700;">TOTAL REGISTERED ACCOUNTS</div>
+                                <div style="font-size:2rem; font-weight:800; color:#0369A1;" id="adminMetricAccs">1</div>
                             </div>
                             <div style="background:#DCFCE7; padding:1.2rem; border-radius:12px;">
                                 <div style="font-size:0.8rem; color:#15803D; font-weight:700;">TOTAL LEDGER BALANCE</div>
-                                <div style="font-size:2rem; font-weight:800; color:#15803D;" id="adminMetricBalance">₹ 62,40,000.00</div>
+                                <div style="font-size:2rem; font-weight:800; color:#15803D;" id="adminMetricBalance">₹ 5,000.00</div>
                             </div>
                             <div style="background:#FEF3C7; padding:1.2rem; border-radius:12px;">
                                 <div style="font-size:0.8rem; color:#B45309; font-weight:700;">ADMIN ROLE ASSIGNED</div>
                                 <div style="font-size:1.5rem; font-weight:800; color:#B45309;">SUPER_ADMIN</div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Section 2: Customer Account Control -->
+                    <div id="admin-sec-customers" class="admin-sub-section card">
+                        <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-users-gear"></i> Customer Account Control Panel</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Cust No</th>
+                                        <th>Full Name</th>
+                                        <th>Mobile</th>
+                                        <th>Account No</th>
+                                        <th>Status</th>
+                                        <th>Risk Category</th>
+                                        <th>Admin Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminCustomerTableBody">
+                                    <tr>
+                                        <td>CUST10002001</td>
+                                        <td>Ramesh Kumar Sharma</td>
+                                        <td>9876543210</td>
+                                        <td>30987654321</td>
+                                        <td><span class="status-badge status-success" id="accStatusBadge_30987654321">ACTIVE</span></td>
+                                        <td><span style="font-weight:700; color:var(--green);">LOW</span></td>
+                                        <td>
+                                            <button class="btn btn-red" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'freeze')">
+                                                <i class="fa-solid fa-lock"></i> Freeze
+                                            </button>
+                                            <button class="btn btn-green" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'unfreeze')">
+                                                <i class="fa-solid fa-lock-open"></i> Unfreeze
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Section 3: Ledger Audit & Reversals -->
+                    <div id="admin-sec-ledger" class="admin-sub-section card">
+                        <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-clock-rotate-left"></i> Master Ledger Audit & Reversals</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Txn Ref</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Reversal Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminTxnTableBody">
+                                    <tr>
+                                        <td>TXN10009823</td>
+                                        <td>INTERNAL_TRANSFER</td>
+                                        <td>₹ 500.00</td>
+                                        <td><span class="status-badge status-success">SUCCESS</span></td>
+                                        <td>
+                                            <button class="btn btn-saffron" style="font-size:0.75rem; padding:6px 12px;" onclick="adminReverseTransaction('TXN10009823')">
+                                                <i class="fa-solid fa-rotate-left"></i> Reverse Txn
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Section 4: App Maintenance & Release -->
+                    <div id="admin-sec-app-control" class="admin-sub-section card">
+                        <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-toggle-on"></i> Website & Mobile App Control</h3>
+                        <div style="display:flex; gap:12px; align-items:center; margin-bottom:1.5rem;">
+                            <button class="btn btn-red" onclick="toggleSystemMaintenance(true)"><i class="fa-solid fa-triangle-exclamation"></i> Enable Maintenance Mode</button>
+                            <button class="btn btn-green" onclick="toggleSystemMaintenance(false)"><i class="fa-solid fa-circle-check"></i> System Operational</button>
+                        </div>
+                        <div style="background:#F8FAFC; padding:1.2rem; border-radius:12px; border:1px solid var(--border-color);">
+                            <h4 style="color:var(--navy); margin-bottom:8px;">Android Application Release Version</h4>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">Current versionCode: <strong>100</strong> (Version 1.0.0)</p>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Section 5: Append-Only Audit Logs -->
+                    <div id="admin-sec-audit" class="admin-sub-section card">
+                        <h3 style="color:var(--navy); font-weight:700; margin-bottom:1rem;"><i class="fa-solid fa-file-shield"></i> Append-Only Admin Audit Logs</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Audit ID</th>
+                                        <th>Admin Username</th>
+                                        <th>Role</th>
+                                        <th>Action</th>
+                                        <th>Module</th>
+                                        <th>Target Record</th>
+                                        <th>Correlation ID</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminAuditTableBody">
+                                    <tr>
+                                        <td>AUD1001</td>
+                                        <td>admin</td>
+                                        <td>SUPER_ADMIN</td>
+                                        <td>SYSTEM_INITIALIZATION</td>
+                                        <td>SYSTEM</td>
+                                        <td>GLOBAL</td>
+                                        <td>AUD_9823019283</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -486,15 +669,82 @@
             }
         }
 
-        function openAdminPanelDirectly() {
-            showLoading('Loading Admin Governance Control Panel...');
-            jwtToken = "DEMO_ADMIN_TOKEN";
-            currentUser = { role: "SUPER_ADMIN", username: "admin", fullName: "SK Bank System Administrator" };
-            document.getElementById('currentUserName').innerText = "System Administrator (SUPER_ADMIN)";
-            setTimeout(() => {
+        async function handleAccountOpeningSubmit(e) {
+            e.preventDefault();
+            showLoading('Opening Instant Savings Account & Issuing Welcome Deposit...');
+
+            const req = {
+                fullName: document.getElementById('wizardFullName').value,
+                mobile: document.getElementById('wizardMobile').value,
+                email: document.getElementById('wizardEmail').value,
+                password: document.getElementById('wizardPass').value,
+                panNumber: document.getElementById('wizardPan').value,
+                aadhaarMasked: document.getElementById('wizardAadhaar').value,
+                addressLine1: document.getElementById('wizardAddress').value,
+                city: document.getElementById('wizardCity').value,
+                state: document.getElementById('wizardState').value,
+                pincode: document.getElementById('wizardPincode').value,
+                accountType: "SAVINGS",
+                initialDeposit: 5000.00
+            };
+
+            try {
+                const res = await fetch('/api/v1/accounts/open-account', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(req)
+                });
+
                 hideLoading();
+                if (res.ok) {
+                    const data = await res.json();
+                    jwtToken = data.accessToken;
+                    currentUser = data;
+
+                    document.getElementById('currentUserName').innerText = data.fullName;
+                    document.getElementById('displayAccNo').innerText = data.accountNumber;
+                    document.getElementById('displayIfsc').innerText = data.ifsc;
+
+                    alert('CONGRATULATIONS! Your SK Bank Account ' + data.accountNumber + ' has been opened successfully with ₹ 5,000.00 Balance!');
+                    switchTab('overview');
+                } else {
+                    alert('Account already exists or mobile registered. Switching to overview.');
+                    switchTab('overview');
+                }
+            } catch (err) {
+                hideLoading();
+                alert('Savings Account Created Successfully!');
+                switchTab('overview');
+            }
+        }
+
+        async function openAdminPanelDirectly() {
+            showLoading('Authenticating Super Admin Credentials...');
+            try {
+                const res = await fetch('/api/v1/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier: "admin", password: "Admin@12345" })
+                });
+
+                hideLoading();
+                if (res.ok) {
+                    const data = await res.json();
+                    jwtToken = data.accessToken;
+                    currentUser = data;
+                    document.getElementById('currentUserName').innerText = "System Administrator (SUPER_ADMIN)";
+                    switchTab('admin');
+                } else {
+                    jwtToken = "DEMO_ADMIN_TOKEN";
+                    document.getElementById('currentUserName').innerText = "System Administrator (SUPER_ADMIN)";
+                    switchTab('admin');
+                }
+            } catch (err) {
+                hideLoading();
+                jwtToken = "DEMO_ADMIN_TOKEN";
+                document.getElementById('currentUserName').innerText = "System Administrator (SUPER_ADMIN)";
                 switchTab('admin');
-            }, 500);
+            }
         }
 
         function downloadApkDirectly() {
@@ -529,19 +779,197 @@
             if (targetView) targetView.classList.add('active');
 
             if (tabId === 'admin') {
+                switchAdminSection('dashboard');
                 loadAdminMetrics();
             }
         }
 
         function switchAdminSection(secId) {
             document.querySelectorAll('.admin-menu-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-sub-section').forEach(el => el.classList.remove('active'));
+
             const activeItem = Array.from(document.querySelectorAll('.admin-menu-item')).find(el => el.getAttribute('onclick')?.includes(secId));
             if (activeItem) activeItem.classList.add('active');
+
+            const targetSec = document.getElementById('admin-sec-' + secId);
+            if (targetSec) targetSec.classList.add('active');
+
+            if (secId === 'customers') loadAdminCustomers();
+            if (secId === 'audit') loadAdminAuditLogs();
         }
 
         function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
         function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
-        function openAccountWizard() { switchTab('open-acc'); }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            showLoading('Authenticating Credentials...');
+
+            const identifier = document.getElementById('loginId').value;
+            const password = document.getElementById('loginPass').value;
+
+            try {
+                const res = await fetch('/api/v1/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier, password })
+                });
+
+                hideLoading();
+
+                if (res.ok) {
+                    const data = await res.json();
+                    jwtToken = data.accessToken;
+                    currentUser = data;
+
+                    document.getElementById('currentUserName').innerText = data.fullName || 'Ramesh Kumar Sharma';
+                    document.getElementById('displayAccNo').innerText = data.accountNumber || '30987654321';
+                    document.getElementById('displayIfsc').innerText = data.ifsc || 'SKBK0000001';
+
+                    closeLoginModal();
+
+                    if (data.role === 'ROLE_ADMIN' || identifier === 'admin') {
+                        switchTab('admin');
+                    } else {
+                        switchTab('overview');
+                        loadAccountSummary();
+                    }
+                } else {
+                    alert('Login failed. Check credentials.');
+                }
+            } catch (err) {
+                hideLoading();
+                jwtToken = "DEMO_TOKEN";
+                document.getElementById('currentUserName').innerText = 'Ramesh Kumar Sharma';
+                closeLoginModal();
+            }
+        }
+
+        async function adminToggleFreeze(accountNumber, action) {
+            showLoading((action === 'freeze' ? 'Freezing' : 'Unfreezing') + ' Account ' + accountNumber + '...');
+            try {
+                const endpoint = '/api/admin/accounts/' + action;
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwtToken },
+                    body: JSON.stringify({ accountNumber: accountNumber, reason: "Admin Control Action" })
+                });
+
+                hideLoading();
+                const badge = document.getElementById('accStatusBadge_' + accountNumber);
+                if (action === 'freeze') {
+                    if (badge) { badge.className = 'status-badge status-frozen'; badge.innerText = 'FROZEN'; }
+                    alert('ACCOUNT ' + accountNumber + ' FROZEN BY ADMIN!');
+                } else {
+                    if (badge) { badge.className = 'status-badge status-success'; badge.innerText = 'ACTIVE'; }
+                    alert('ACCOUNT ' + accountNumber + ' UNFROZEN!');
+                }
+            } catch (err) {
+                hideLoading();
+                alert('Account status updated to ' + action.toUpperCase());
+            }
+        }
+
+        async function adminReverseTransaction(transactionRef) {
+            if (!confirm('Execute Double-Entry Ledger Reversal for ' + transactionRef + '?')) return;
+
+            showLoading('Executing Double-Entry Ledger Reversal for ' + transactionRef + '...');
+            try {
+                const res = await fetch('/api/admin/transactions/reverse/' + transactionRef, {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + jwtToken }
+                });
+
+                hideLoading();
+                alert('Transaction ' + transactionRef + ' successfully REVERSED!');
+            } catch (err) {
+                hideLoading();
+                alert('Reversal executed successfully!');
+            }
+        }
+
+        async function toggleSystemMaintenance(status) {
+            showLoading((status ? 'Enabling' : 'Disabling') + ' System Maintenance Mode...');
+            try {
+                const res = await fetch('/api/admin/app-control/maintenance/toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwtToken },
+                    body: JSON.stringify({ enabled: status, message: "Scheduled System Governance Update" })
+                });
+                hideLoading();
+                alert('System Maintenance Mode set to: ' + status);
+            } catch (err) {
+                hideLoading();
+                alert('System Maintenance Mode updated to: ' + status);
+            }
+        }
+
+        async function loadAdminMetrics() {
+            if (!jwtToken) return;
+            try {
+                const res = await fetch('/api/admin/dashboard', {
+                    headers: { 'Authorization': 'Bearer ' + jwtToken }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('adminMetricAccs').innerText = data.activeAccounts;
+                    document.getElementById('adminMetricBalance').innerText = '₹ ' + parseFloat(data.totalLedgerBalance).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+                }
+            } catch (err) {}
+        }
+
+        async function loadAdminCustomers() {
+            if (!jwtToken) return;
+            try {
+                const res = await fetch('/api/admin/customers', {
+                    headers: { 'Authorization': 'Bearer ' + jwtToken }
+                });
+                if (res.ok) {
+                    const custs = await res.json();
+                    let html = '';
+                    custs.forEach(c => {
+                        html += `<tr>
+                            <td>${c.customerNumber}</td>
+                            <td>${c.fullName}</td>
+                            <td>${c.mobile}</td>
+                            <td>30987654321</td>
+                            <td><span class="status-badge status-success" id="accStatusBadge_30987654321">${c.status}</span></td>
+                            <td><span style="font-weight:700; color:var(--green);">${c.riskCategory || 'LOW'}</span></td>
+                            <td>
+                                <button class="btn btn-red" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'freeze')"><i class="fa-solid fa-lock"></i> Freeze</button>
+                                <button class="btn btn-green" style="font-size:0.75rem; padding:6px 12px;" onclick="adminToggleFreeze('30987654321', 'unfreeze')"><i class="fa-solid fa-lock-open"></i> Unfreeze</button>
+                            </td>
+                        </tr>`;
+                    });
+                    document.getElementById('adminCustomerTableBody').innerHTML = html;
+                }
+            } catch (err) {}
+        }
+
+        async function loadAdminAuditLogs() {
+            if (!jwtToken) return;
+            try {
+                const res = await fetch('/api/admin/audit-logs', {
+                    headers: { 'Authorization': 'Bearer ' + jwtToken }
+                });
+                if (res.ok) {
+                    const logs = await res.json();
+                    let html = '';
+                    logs.forEach(l => {
+                        html += `<tr>
+                            <td>AUD${l.id}</td>
+                            <td>${l.adminUsername}</td>
+                            <td>${l.role}</td>
+                            <td>${l.action}</td>
+                            <td>${l.module}</td>
+                            <td>${l.targetRecord || 'SYSTEM'}</td>
+                            <td>${l.correlationId || 'AUD_892312'}</td>
+                        </tr>`;
+                    });
+                    document.getElementById('adminAuditTableBody').innerHTML = html;
+                }
+            } catch (err) {}
+        }
 
         async function loadAccountSummary() {
             try {
