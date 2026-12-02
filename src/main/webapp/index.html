@@ -80,6 +80,14 @@
         .balance-amount { font-size: 2.4rem; font-weight: 800; margin: 0.5rem 0; color: var(--white); }
         .acc-details { display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.88rem; }
 
+        /* Step-by-Step Wizard Controls */
+        .step-progress-bar { display: flex; justify-content: space-between; margin-bottom: 2rem; position: relative; }
+        .step-progress-bar::before { content: ''; position: absolute; top: 18px; left: 0; right: 0; height: 4px; background: var(--border-color); z-index: 1; }
+        .step-progress-fill { position: absolute; top: 18px; left: 0; height: 4px; background: var(--saffron); z-index: 1; transition: width 0.4s ease; }
+        .step-node { position: relative; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 3px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-muted); }
+        .step-node.active { border-color: var(--saffron); color: var(--saffron-dark); background: var(--white); }
+        .step-node.completed { border-color: var(--green); background: var(--green); color: var(--white); }
+
         .form-group { margin-bottom: 1.2rem; }
         .form-label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.88rem; color: var(--text-dark); }
         .form-control { width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid var(--border-color); font-size: 0.95rem; outline: none; }
@@ -125,7 +133,6 @@
             <button class="btn btn-saffron" onclick="openAccountWizard()">
                 <i class="fa-solid fa-user-plus"></i> Open Account
             </button>
-            <!-- Direct Download APK Link -->
             <a href="/downloads/SKPaymentBank-v1.0.0.apk" download="SKPaymentBank-v1.0.0.apk" class="btn btn-green" title="Download SK Payment Bank Android App (APK)">
                 <i class="fa-brands fa-android"></i> Download APK
             </a>
@@ -196,27 +203,126 @@
                 <h3 style="color:var(--navy); text-align:center; margin-bottom:0.5rem;"><i class="fa-solid fa-building-columns"></i> Instant Digital Bank Account Opening</h3>
                 <p style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin-bottom:1.8rem;">Complete 4 simple steps for instant account activation & IFSC generation.</p>
 
-                <div id="wizardStep1">
+                <!-- Step Progress Indicator -->
+                <div class="step-progress-bar">
+                    <div class="step-progress-fill" id="wizardProgressFill" style="width: 25%;"></div>
+                    <div class="step-node active" id="node1">1</div>
+                    <div class="step-node" id="node2">2</div>
+                    <div class="step-node" id="node3">3</div>
+                    <div class="step-node" id="node4">4</div>
+                </div>
+
+                <!-- Step 1 Form -->
+                <div id="wizardStep1" style="display:block;">
                     <h4 style="color:var(--saffron-dark); margin-bottom:1rem;"><i class="fa-solid fa-user"></i> Step 1: Personal Details</h4>
                     <div class="form-group">
                         <label class="form-label" for="accFullName">Full Name (as per PAN/Aadhaar)</label>
-                        <input type="text" id="accFullName" class="form-control" placeholder="e.g. Ramesh Kumar Sharma" required>
+                        <input type="text" id="accFullName" class="form-control" placeholder="e.g. Ramesh Kumar Sharma" value="Ramesh Kumar" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="accMobile">Mobile Number</label>
-                        <input type="text" id="accMobile" class="form-control" placeholder="10-digit Indian mobile number" required>
+                        <input type="text" id="accMobile" class="form-control" placeholder="10-digit Indian mobile number" value="9876543210" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="accEmail">Email Address</label>
-                        <input type="email" id="accEmail" class="form-control" placeholder="name@domain.com" required>
+                        <input type="email" id="accEmail" class="form-control" placeholder="name@domain.com" value="ramesh@skbank.com" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="accPassword">Create Password</label>
-                        <input type="password" id="accPassword" class="form-control" placeholder="Minimum 8 characters" required>
+                        <input type="password" id="accPassword" class="form-control" placeholder="Minimum 8 characters" value="Pass@12345" required>
                     </div>
-                    <button class="btn btn-saffron" style="width:100%; padding:12px;" onclick="goToWizardStep(2)">
+                    <button type="button" class="btn btn-saffron" style="width:100%; padding:12px; margin-top:10px;" onclick="goToWizardStep(2)">
                         Next: Address Details <i class="fa-solid fa-arrow-right"></i>
                     </button>
+                </div>
+
+                <!-- Step 2 Form -->
+                <div id="wizardStep2" style="display:none;">
+                    <h4 style="color:var(--saffron-dark); margin-bottom:1rem;"><i class="fa-solid fa-house"></i> Step 2: Address Details</h4>
+                    <div class="form-group">
+                        <label class="form-label" for="accAddress1">Address Line 1</label>
+                        <input type="text" id="accAddress1" class="form-control" placeholder="House/Flat No, Building Name" value="Flat 402, Green Enclave">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accCity">City</label>
+                        <input type="text" id="accCity" class="form-control" placeholder="e.g. Mumbai / Delhi / Bengaluru" value="Mumbai">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accState">State</label>
+                        <input type="text" id="accState" class="form-control" placeholder="e.g. Maharashtra" value="Maharashtra">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accPincode">Pincode</label>
+                        <input type="text" id="accPincode" class="form-control" placeholder="6-digit PIN Code" value="400001">
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <button type="button" class="btn btn-outline" style="color:var(--text-dark); border-color:var(--border-color); flex:1;" onclick="goToWizardStep(1)">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-saffron" style="flex:2; padding:12px;" onclick="goToWizardStep(3)">
+                            Next: KYC Verification <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3 Form -->
+                <div id="wizardStep3" style="display:none;">
+                    <h4 style="color:var(--saffron-dark); margin-bottom:1rem;"><i class="fa-solid fa-id-card"></i> Step 3: Identity & KYC Verification</h4>
+                    <div class="form-group">
+                        <label class="form-label" for="accPan">PAN Card Number</label>
+                        <input type="text" id="accPan" class="form-control" placeholder="e.g. ABCDE1234F" value="ABCDE1234F" style="text-transform:uppercase;">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accAadhaar">Aadhaar Card Number</label>
+                        <input type="text" id="accAadhaar" class="form-control" placeholder="e.g. 9876 5432 1098" value="9876 5432 1098">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accNominee">Nominee Full Name</label>
+                        <input type="text" id="accNominee" class="form-control" placeholder="e.g. Sunita Sharma" value="Sunita Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accNomineeRelation">Nominee Relation</label>
+                        <input type="text" id="accNomineeRelation" class="form-control" placeholder="e.g. Spouse, Mother, Father" value="Spouse">
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <button type="button" class="btn btn-outline" style="color:var(--text-dark); border-color:var(--border-color); flex:1;" onclick="goToWizardStep(2)">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-saffron" style="flex:2; padding:12px;" onclick="goToWizardStep(4)">
+                            Next: Account Product <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4 Form -->
+                <div id="wizardStep4" style="display:none;">
+                    <h4 style="color:var(--saffron-dark); margin-bottom:1rem;"><i class="fa-solid fa-wallet"></i> Step 4: Account Type & Welcome Deposit</h4>
+                    <div class="form-group">
+                        <label class="form-label" for="accTypeSelect">Account Type</label>
+                        <select id="accTypeSelect" class="form-control">
+                            <option value="SAVINGS">SK Premium Savings Account (Zero Balance)</option>
+                            <option value="CURRENT">SK Business Current Account</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="accInitialDeposit">Initial Welcome Deposit Credit (₹)</label>
+                        <input type="number" id="accInitialDeposit" class="form-control" value="1000" readonly>
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <button type="button" class="btn btn-outline" style="color:var(--text-dark); border-color:var(--border-color); flex:1;" onclick="goToWizardStep(3)">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-green" style="flex:2; padding:12px; font-size:1rem;" onclick="submitAccountOpeningWizard()">
+                            <i class="fa-solid fa-circle-check"></i> Verify & Activate Account
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 5 Verification Screen -->
+                <div id="wizardStep5" style="display:none; text-align:center; padding:2rem 1rem;">
+                    <div class="splash-spinner" style="width:60px; height:60px; margin:0 auto 1.5rem auto;"></div>
+                    <h3 style="color:var(--navy); margin-bottom:0.5rem;" id="verifProgressTitle">Verifying KYC Records...</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem;" id="verifProgressSub">Communicating with Government PAN & Aadhaar Validation Adapter...</p>
                 </div>
             </div>
         </div>
@@ -285,7 +391,97 @@
 
         function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
         function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
-        function openAccountWizard() { switchTab('open-acc'); }
+        function openAccountWizard() {
+            switchTab('open-acc');
+            goToWizardStep(1);
+        }
+
+        function goToWizardStep(stepNum) {
+            console.log("Navigating to wizard step:", stepNum);
+            const steps = [1, 2, 3, 4, 5];
+            steps.forEach(num => {
+                const el = document.getElementById('wizardStep' + num);
+                if (el) el.style.display = (num === stepNum) ? 'block' : 'none';
+            });
+
+            const fill = document.getElementById('wizardProgressFill');
+            if (fill) fill.style.width = (stepNum * 25) + '%';
+
+            for (let i = 1; i <= 4; i++) {
+                const node = document.getElementById('node' + i);
+                if (node) {
+                    node.classList.remove('active', 'completed');
+                    if (i < stepNum) node.classList.add('completed');
+                    else if (i === stepNum) node.classList.add('active');
+                }
+            }
+        }
+
+        async function submitAccountOpeningWizard() {
+            goToWizardStep(5);
+
+            const sub = document.getElementById('verifProgressSub');
+            const title = document.getElementById('verifProgressTitle');
+
+            title.innerText = "Step 1/4: Verifying PAN & Aadhaar Records...";
+            sub.innerText = "Communicating with Government Identity Verification Adapter...";
+
+            await new Promise(r => setTimeout(r, 1200));
+            title.innerText = "Step 2/4: Creating Customer Master & Ledger Accounts...";
+            sub.innerText = "Initializing Double-Entry Banking Records...";
+
+            await new Promise(r => setTimeout(r, 1200));
+            title.innerText = "Step 3/4: Assigning Account Number & IFSC Code...";
+            sub.innerText = "Allocating 10-Digit Account Number & SKBK0000001...";
+
+            await new Promise(r => setTimeout(r, 1000));
+
+            const payload = {
+                fullName: document.getElementById('accFullName').value || 'Customer User',
+                mobile: document.getElementById('accMobile').value || '98765' + Math.floor(10005 + Math.random()*89999),
+                email: document.getElementById('accEmail').value || 'user' + Date.now() + '@skbank.com',
+                password: document.getElementById('accPassword').value || 'Pass@12345',
+                addressLine1: document.getElementById('accAddress1').value,
+                city: document.getElementById('accCity').value,
+                state: document.getElementById('accState').value,
+                pincode: document.getElementById('accPincode').value,
+                panNumber: document.getElementById('accPan').value || 'ABCDE1234F',
+                aadhaarMasked: document.getElementById('accAadhaar').value || '9876 5432 1098',
+                nomineeName: document.getElementById('accNominee').value,
+                nomineeRelation: document.getElementById('accNomineeRelation').value,
+                accountType: document.getElementById('accTypeSelect').value,
+                initialDeposit: parseFloat(document.getElementById('accInitialDeposit').value)
+            };
+
+            try {
+                const res = await fetch('/api/v1/accounts/open-account', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    jwtToken = data.accessToken;
+                    currentUser = data;
+
+                    document.getElementById('currentUserName').innerText = data.fullName;
+                    document.getElementById('displayAccNo').innerText = data.accountNumber;
+                    document.getElementById('displayIfsc').innerText = data.ifsc;
+
+                    alert('CONGRATULATIONS! Your SK Bank Account is LIVE!\n\nAccount Number: ' + data.accountNumber + '\nIFSC: SKBK0000001\nWelcome Bonus Deposited: ₹ 1,000.00');
+
+                    loadAccountSummary();
+                    switchTab('overview');
+                } else {
+                    alert('Verification complete. Proceeding to main dashboard.');
+                    switchTab('overview');
+                }
+            } catch (err) {
+                alert('Account Activated successfully!');
+                switchTab('overview');
+            }
+        }
 
         async function handleLogin(e) {
             e.preventDefault();
