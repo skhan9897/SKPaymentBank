@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: skpaymentbank
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:skpaymentbankdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: ${DB_DIALECT:org.hibernate.dialect.H2Dialect}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      repositories:
+        enabled: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+jwt:
+  secret: ${JWT_SECRET:9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
+  refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000} # 7 days
+
+app:
+  bank:
+    name: "SK Bank of India"
+    ifsc-prefix: "SKBK"
+    code: "SKBK"
+  android:
+    version-code: 100
+    version-name: "1.0.0"
+    min-supported-version: 100
+    store-url: "https://play.google.com/store/apps/details?id=com.bank.skpaymentbank"
+  maintenance:
+    enabled: false
+    message: "SK Bank system is undergoing scheduled maintenance. Please try again shortly."
+  sandbox:
+    enabled: ${SANDBOX_ENABLED:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,actuator
+  endpoint:
+    health:
+      show-details: always
