@@ -6,13 +6,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class WebViewController {
 
-    @GetMapping({"/", "/index", "/index.jsp"})
+    @GetMapping({"/"})
     public String indexPage() {
-        return "index";
+        return "redirect:/index.html";
     }
 
     @GetMapping({"/admin", "/admin/dashboard"})
     public String adminPage() {
-        return "index";
+        return "redirect:/index.html";
     }
 }
