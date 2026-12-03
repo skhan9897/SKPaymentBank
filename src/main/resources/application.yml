@@ -3,6 +3,10 @@ spring:
     name: skpaymentbank
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:local}
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
   mvc:
     view:
       prefix: /WEB-INF/jsp/
@@ -14,22 +18,16 @@ spring:
     password: ${DB_PASSWORD:}
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: none
     show-sql: false
+    generate-ddl: false
     properties:
       hibernate:
-        format_sql: true
-        dialect: ${DB_DIALECT:org.hibernate.dialect.H2Dialect}
+        format_sql: false
   flyway:
     enabled: true
     baseline-on-migrate: true
     locations: classpath:db/migration
-  data:
-    redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      repositories:
-        enabled: false
 
 server:
   port: ${PORT:8080}
@@ -61,7 +59,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,actuator
-  endpoint:
-    health:
-      show-details: always
+        include: health,info
