@@ -71,8 +71,8 @@ public class BankingServicesController {
         return ResponseEntity.ok(Map.of("message", "ATM Card Application Submitted Successfully", "requestId", cardReq.getId(), "status", "PENDING"));
     }
 
-    @GetMapping("/cards/my-cards")
-    public ResponseEntity<?> getMyCards(@AuthenticationPrincipal CustomUserDetails userDetails) {
+    @GetMapping("/cards/atm-requests")
+    public ResponseEntity<?> getAtmRequests(@AuthenticationPrincipal CustomUserDetails userDetails) {
         Long custId = userDetails != null ? userDetails.getId() : 1L;
         return ResponseEntity.ok(atmRequestRepository.findByCustomerId(custId));
     }
