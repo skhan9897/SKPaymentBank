@@ -35,21 +35,31 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                "/",
-                                "/index.html",
-                                "/assets/**",
-                                "/downloads/**",
-                                "/favicon.ico",
-                                "/api/v1/auth/**",
-                                "/api/v1/app/**",
-                                "/api/v1/health",
-                                "/api/v1/maintenance/**",
-                                "/swagger-ui/**",
-                                "/v3/api-docs/**",
-                                "/ws/**"
-                        ).permitAll()
-                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/").permitAll()
+                        .requestMatchers("/index").permitAll()
+                        .requestMatchers("/index.html").permitAll()
+                        .requestMatchers("/index.jsp").permitAll()
+                        .requestMatchers("/WEB-INF/**").permitAll()
+                        .requestMatchers("/assets/**").permitAll()
+                        .requestMatchers("/downloads/**").permitAll()
+                        .requestMatchers("/favicon.ico").permitAll()
+                        .requestMatchers("/api/v1/auth/**").permitAll()
+                        .requestMatchers("/api/admin/auth/**").permitAll()
+                        .requestMatchers("/api/v1/app/**").permitAll()
+                        .requestMatchers("/api/v1/accounts/summary").permitAll()
+                        .requestMatchers("/api/v1/accounts/passbook").permitAll()
+                        .requestMatchers("/api/v1/accounts/passbook/pdf").permitAll()
+                        .requestMatchers("/api/v1/accounts/open-account").permitAll()
+                        .requestMatchers("/api/accounts/verify").permitAll()
+                        .requestMatchers("/api/beneficiaries/**").permitAll()
+                        .requestMatchers("/api/payments/**").permitAll()
+                        .requestMatchers("/api/receipts/verify/**").permitAll()
+                        .requestMatchers("/api/v1/health").permitAll()
+                        .requestMatchers("/api/v1/maintenance/**").permitAll()
+                        .requestMatchers("/swagger-ui/**").permitAll()
+                        .requestMatchers("/v3/api-docs/**").permitAll()
+                        .requestMatchers("/ws/**").permitAll()
+                        .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
