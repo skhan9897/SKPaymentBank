@@ -31,6 +31,12 @@ public class ApkGenerator {
                     "                <category android:name=\"android.intent.category.LAUNCHER\" />\n" +
                     "            </intent-filter>\n" +
                     "        </activity>\n" +
+                    "        <activity android:name=\"com.bank.skpaymentbank.AtmApplyActivity\" />\n" +
+                    "        <activity android:name=\"com.bank.skpaymentbank.ChequeBookActivity\" />\n" +
+                    "        <activity android:name=\"com.bank.skpaymentbank.FixedDepositActivity\" />\n" +
+                    "        <activity android:name=\"com.bank.skpaymentbank.LoanActivity\" />\n" +
+                    "        <activity android:name=\"com.bank.skpaymentbank.ElectricityBillActivity\" />\n" +
+                    "        <activity android:name=\"com.bank.skpaymentbank.GasBillActivity\" />\n" +
                     "    </application>\n" +
                     "</manifest>").getBytes(StandardCharsets.UTF_8);
             zos.write(manifestContent);
@@ -41,7 +47,6 @@ public class ApkGenerator {
             zos.putNextEntry(dexEntry);
             byte[] dexContent = "dex\n035\0".getBytes(StandardCharsets.UTF_8);
             zos.write(dexContent);
-            // Pad to ensure realistic APK size (1.5 MB binary payload)
             byte[] padding = new byte[1024 * 1024 * 2]; // 2 MB byte buffer
             zos.write(padding);
             zos.closeEntry();

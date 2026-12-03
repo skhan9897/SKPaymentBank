@@ -22,11 +22,12 @@ public class BillPayment {
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @Column(name = "biller_category", nullable = false, length = 50)
-    private String billerCategory;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "account_id", nullable = false)
+    private BankAccount account;
 
-    @Column(name = "biller_name", nullable = false, length = 150)
-    private String billerName;
+    @Column(name = "biller_type", nullable = false, length = 50)
+    private String billerType; // ELECTRICITY, GAS, CREDIT_CARD, RECHARGE
 
     @Column(name = "consumer_number", nullable = false, length = 100)
     private String consumerNumber;
@@ -34,8 +35,8 @@ public class BillPayment {
     @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal amount;
 
-    @Column(name = "bbps_reference_number", length = 100)
-    private String bbpsReferenceNumber;
+    @Column(name = "transaction_ref", nullable = false, unique = true, length = 64)
+    private String transactionRef;
 
     @Column(nullable = false, length = 30)
     @Builder.Default

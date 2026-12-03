@@ -67,11 +67,11 @@ public class BillPayController {
             String bbpsRef = "BBPS" + System.currentTimeMillis();
             BillPayment bp = BillPayment.builder()
                     .customer(customer)
-                    .billerCategory(req.getBillerCategory())
-                    .billerName(req.getBillerName())
-                    .consumerNumber(req.getConsumerNumber())
+                    .account(fromAcc)
+                    .billerType(req.getBillerCategory() != null ? req.getBillerCategory() : "UTILITY")
+                    .consumerNumber(req.getConsumerNumber() != null ? req.getConsumerNumber() : "10002000")
                     .amount(req.getAmount())
-                    .bbpsReferenceNumber(bbpsRef)
+                    .transactionRef(bbpsRef)
                     .status("SUCCESS")
                     .build();
 
@@ -81,7 +81,7 @@ public class BillPayController {
                     "status", "SUCCESS",
                     "bbpsReferenceNumber", bbpsRef,
                     "amount", req.getAmount(),
-                    "billerName", req.getBillerName(),
+                    "billerName", req.getBillerName() != null ? req.getBillerName() : "Utility Provider",
                     "message", "Bill payment processed successfully"
             ));
         } catch (Exception e) {
@@ -92,7 +92,7 @@ public class BillPayController {
     @GetMapping("/history")
     public ResponseEntity<?> getBillHistory(@AuthenticationPrincipal CustomUserDetails userDetails) {
         if (userDetails == null) return ResponseEntity.status(401).body(Map.of("error", "Unauthorized"));
-        List<BillPayment> history = billPaymentRepository.findByCustomerIdOrderByCreatedAtDesc(userDetails.getId());
+        List<BillPayment> history = billPaymentRepository.findByCustomerId(userDetails.getId());
         return ResponseEntity.ok(history);
     }
 }

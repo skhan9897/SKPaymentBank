@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface BillPaymentRepository extends JpaRepository<BillPayment, Long> {
-    List<BillPayment> findByCustomerIdOrderByCreatedAtDesc(Long customerId);
+    List<BillPayment> findByCustomerId(Long customerId);
 }

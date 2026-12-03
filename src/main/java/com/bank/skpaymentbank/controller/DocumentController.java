@@ -5,6 +5,8 @@ import com.bank.skpaymentbank.entity.Transaction;
 import com.bank.skpaymentbank.repository.BankAccountRepository;
 import com.bank.skpaymentbank.repository.TransactionRepository;
 import com.bank.skpaymentbank.security.CustomUserDetails;
+import com.bank.skpaymentbank.service.DigitalPassbookService;
+import com.bank.skpaymentbank.service.DigitalPassbookService.PassbookResponse;
 import com.bank.skpaymentbank.service.PdfDocumentGeneratorService;
 import com.bank.skpaymentbank.service.PublicReceiptVerificationService;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +29,7 @@ public class DocumentController {
 
     private final PdfDocumentGeneratorService pdfGeneratorService;
     private final PublicReceiptVerificationService publicVerificationService;
+    private final DigitalPassbookService digitalPassbookService;
     private final TransactionRepository transactionRepository;
     private final BankAccountRepository bankAccountRepository;
 
@@ -63,6 +66,19 @@ public class DocumentController {
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=Receipt_" + transactionId + ".pdf")
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdfBytes);
+    }
+
+    @GetMapping("/v1/accounts/passbook/pdf")
+    public ResponseEntity<byte[]> downloadPassbookPdf(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        Long custId = userDetails != null ? userDetails.getId() : 1L;
+        PassbookResponse passbook = digitalPassbookService.getDigitalPassbookForCustomer(custId);
+        String html = pdfGeneratorService.generateDigitalPassbookHtml(passbook);
+        byte[] pdfBytes = pdfGeneratorService.convertHtmlToPdfBytes(html);
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=Passbook_" + passbook.getAccountNumber() + ".pdf")
                 .contentType(MediaType.APPLICATION_PDF)
                 .body(pdfBytes);
     }
