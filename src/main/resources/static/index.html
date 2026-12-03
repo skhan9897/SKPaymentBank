@@ -305,6 +305,32 @@
                         <div><span style="color:var(--text-muted);">Available Balance:</span><br><strong style="color:var(--green); font-size:1.1rem;" id="passbookBalance">₹ 5,000.00</strong></div>
                     </div>
                 </div>
+
+                <!-- Digital Passbook Transaction History Table -->
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Txn Reference</th>
+                                <th>Description / Remark</th>
+                                <th>Debit (Dr)</th>
+                                <th>Credit (Cr)</th>
+                                <th>Running Ledger Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="passbookTableBody">
+                            <tr>
+                                <td>Today, 10:30 AM</td>
+                                <td>TXN10009823</td>
+                                <td>SK Bank Welcome Bonus Credit</td>
+                                <td>-</td>
+                                <td style="color:var(--green); font-weight:700;">+ ₹ 5,000.00</td>
+                                <td style="font-weight:700;">₹ 5,000.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
@@ -351,6 +377,8 @@
                 splash.style.opacity = '0';
                 setTimeout(() => splash.style.display = 'none', 600);
             }, 1200);
+
+            loadAccountSummary();
         });
 
         function showLoading(msg = 'Processing...') {
@@ -442,6 +470,51 @@
 
             const targetView = document.getElementById('tab-' + tabId);
             if (targetView) targetView.classList.add('active');
+
+            if (tabId === 'passbook') {
+                loadPassbookData();
+            }
+        }
+
+        async function loadPassbookData() {
+            try {
+                const headers = jwtToken ? { 'Authorization': 'Bearer ' + jwtToken } : {};
+                const res = await fetch('/api/v1/accounts/passbook', { headers });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('passbookCustId').innerText = data.customerId;
+                    document.getElementById('passbookAccNum').innerText = data.accountNumber;
+                    document.getElementById('passbookBalance').innerText = '₹ ' + parseFloat(data.availableBalance).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+
+                    if (data.entries && data.entries.length > 0) {
+                        let html = '';
+                        data.entries.forEach(e => {
+                            html += `<tr>
+                                <td>${e.date || 'Today'}</td>
+                                <td>${e.transactionRef}</td>
+                                <td>${e.description}</td>
+                                <td style="color:#DC2626;">${e.debitAmount ? '- ₹ ' + parseFloat(e.debitAmount).toFixed(2) : '-'}</td>
+                                <td style="color:#138808; font-weight:700;">${e.creditAmount ? '+ ₹ ' + parseFloat(e.creditAmount).toFixed(2) : '-'}</td>
+                                <td style="font-weight:700;">₹ ${parseFloat(e.runningBalance).toFixed(2)}</td>
+                            </tr>`;
+                        });
+                        document.getElementById('passbookTableBody').innerHTML = html;
+                    }
+                }
+            } catch (err) {}
+        }
+
+        async function loadAccountSummary() {
+            try {
+                const headers = jwtToken ? { 'Authorization': 'Bearer ' + jwtToken } : {};
+                const res = await fetch('/api/v1/accounts/summary', { headers });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('displayBalance').innerText = '₹ ' + parseFloat(data.availableBalance).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+                    document.getElementById('displayAccNo').innerText = data.accountNumber;
+                    document.getElementById('displayIfsc').innerText = data.ifsc;
+                }
+            } catch (err) {}
         }
 
         function openAdminPanelDirectly() { switchTab('admin'); }
