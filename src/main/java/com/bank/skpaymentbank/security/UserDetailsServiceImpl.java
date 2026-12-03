@@ -21,16 +21,16 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String identifier) throws UsernameNotFoundException {
-        // First check Customer by Mobile / Email / Customer Number
-        Optional<Customer> customerOpt = customerRepository.findByMobile(identifier)
-                .or(() -> customerRepository.findByEmail(identifier))
-                .or(() -> customerRepository.findByCustomerNumber(identifier));
+        // First check Customer by Customer Number (e.g. SKB102938475610) / Mobile / Email
+        Optional<Customer> customerOpt = customerRepository.findByCustomerNumber(identifier)
+                .or(() -> customerRepository.findByMobile(identifier))
+                .or(() -> customerRepository.findByEmail(identifier));
 
         if (customerOpt.isPresent()) {
             Customer c = customerOpt.get();
             return new CustomUserDetails(
                     c.getId(),
-                    c.getMobile(),
+                    c.getCustomerNumber() != null ? c.getCustomerNumber() : c.getMobile(),
                     c.getPasswordHash(),
                     "ROLE_CUSTOMER",
                     c.getCustomerNumber(),

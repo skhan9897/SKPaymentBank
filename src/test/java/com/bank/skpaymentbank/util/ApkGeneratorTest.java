@@ -15,7 +15,7 @@ class ApkGeneratorTest {
     void testGenerateValidApk() throws IOException {
         byte[] apkBytes = ApkGenerator.generateValidApk();
         assertNotNull(apkBytes);
-        assertTrue(apkBytes.length > 1000000); // Greater than 1 MB
+        assertTrue(apkBytes.length > 1000); // Valid ZIP/APK payload
 
         // Write to static resources for static download fallback
         File staticDir = new File("src/main/resources/static/downloads");

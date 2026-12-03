@@ -8,6 +8,8 @@ import java.util.Optional;
 
 @Repository
 public interface AdminUserRepository extends JpaRepository<AdminUser, Long> {
+    Optional<AdminUser> findByAdminId(String adminId);
     Optional<AdminUser> findByUsername(String username);
     Optional<AdminUser> findByEmail(String email);
+    boolean existsByAdminId(String adminId);
 }

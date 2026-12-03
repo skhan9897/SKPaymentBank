@@ -17,6 +17,9 @@ public class AdminUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "admin_id", unique = true, length = 50)
+    private String adminId; // SKB-ADMIN-000001
+
     @Column(nullable = false, unique = true, length = 100)
     private String username;
 
@@ -31,7 +34,7 @@ public class AdminUser {
 
     @Column(nullable = false, length = 50)
     @Builder.Default
-    private String role = "ROLE_ADMIN";
+    private String role = "SUPER_ADMIN";
 
     @Column(name = "mfa_enabled", nullable = false)
     @Builder.Default
@@ -39,6 +42,14 @@ public class AdminUser {
 
     @Column(name = "mfa_secret")
     private String mfaSecret;
+
+    @Column(name = "failed_login_count")
+    @Builder.Default
+    private Integer failedLoginCount = 0;
+
+    @Column(name = "must_change_password")
+    @Builder.Default
+    private Boolean mustChangePassword = false;
 
     @Column(nullable = false, length = 30)
     @Builder.Default

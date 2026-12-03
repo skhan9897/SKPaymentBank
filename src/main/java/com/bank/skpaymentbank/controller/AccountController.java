@@ -12,7 +12,10 @@ import com.bank.skpaymentbank.repository.CustomerRepository;
 import com.bank.skpaymentbank.repository.KycRecordRepository;
 import com.bank.skpaymentbank.security.CustomUserDetails;
 import com.bank.skpaymentbank.security.JwtUtils;
+import com.bank.skpaymentbank.service.DigitalPassbookService;
 import com.bank.skpaymentbank.service.LedgerService;
+import com.bank.skpaymentbank.util.CustomerIdGenerator;
+import com.bank.skpaymentbank.util.PasswordValidator;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -39,6 +42,8 @@ public class AccountController {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
     private final LedgerService ledgerService;
+    private final CustomerIdGenerator customerIdGenerator;
+    private final DigitalPassbookService digitalPassbookService;
 
     @PostMapping("/open-account")
     public ResponseEntity<?> openNewBankAccount(@Valid @RequestBody OpenAccountRequest req) {
@@ -49,8 +54,14 @@ public class AccountController {
             return ResponseEntity.badRequest().body(Map.of("error", "Email address is already registered"));
         }
 
-        // 1. Create Customer Master Record
-        String customerNum = "CUST" + (10000000 + new Random().nextInt(90000000));
+        if (!PasswordValidator.isValid(req.getPassword())) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Password must be at least 8 characters and include uppercase, lowercase, digit, and special character"
+            ));
+        }
+
+        // 1. Create Customer Master Record with Banking Customer ID SKB...
+        String customerNum = customerIdGenerator.generateUniqueCustomerId();
         Customer customer = Customer.builder()
                 .customerNumber(customerNum)
                 .fullName(req.getFullName())
@@ -111,12 +122,12 @@ public class AccountController {
         account = bankAccountRepository.save(account);
 
         // 5. Generate JWT Auth Token
-        String token = jwtUtils.generateToken(customer.getMobile(), "ROLE_CUSTOMER");
+        String token = jwtUtils.generateToken(customer.getCustomerNumber(), "ROLE_CUSTOMER");
 
         return ResponseEntity.ok(AuthResponse.builder()
                 .accessToken(token)
                 .refreshToken(token)
-                .username(customer.getMobile())
+                .username(customer.getCustomerNumber())
                 .role("ROLE_CUSTOMER")
                 .customerNumber(customer.getCustomerNumber())
                 .fullName(customer.getFullName())
@@ -157,7 +168,8 @@ public class AccountController {
 
         List<BankAccount> accounts = bankAccountRepository.findByCustomerId(userDetails.getId());
         if (accounts.isEmpty()) {
-            var customerOpt = customerRepository.findByMobile(userDetails.getUsername());
+            var customerOpt = customerRepository.findByCustomerNumber(userDetails.getUsername())
+                    .or(() -> customerRepository.findByMobile(userDetails.getUsername()));
             Customer cust = customerOpt.orElse(null);
 
             String accNum = "30" + (1000000000L + new Random().nextLong(8999999999L));
@@ -187,5 +199,12 @@ public class AccountController {
                 "status", mainAcc.getStatus(),
                 "bankName", "SK Bank of India"
         ));
+    }
+
+    @GetMapping("/passbook")
+    public ResponseEntity<?> getPassbook(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        Long custId = (userDetails != null) ? userDetails.getId() : 1L;
+        var passbook = digitalPassbookService.getDigitalPassbookForCustomer(custId);
+        return ResponseEntity.ok(passbook);
     }
 }

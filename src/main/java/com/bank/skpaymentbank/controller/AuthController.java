@@ -11,6 +11,8 @@ import com.bank.skpaymentbank.repository.CustomerProfileRepository;
 import com.bank.skpaymentbank.repository.CustomerRepository;
 import com.bank.skpaymentbank.security.CustomUserDetails;
 import com.bank.skpaymentbank.security.JwtUtils;
+import com.bank.skpaymentbank.util.CustomerIdGenerator;
+import com.bank.skpaymentbank.util.PasswordValidator;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -36,6 +38,7 @@ public class AuthController {
     private final BankAccountRepository bankAccountRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
+    private final CustomerIdGenerator customerIdGenerator;
 
     @PostMapping("/register")
     public ResponseEntity<?> registerCustomer(@Valid @RequestBody RegisterRequest req) {
@@ -46,7 +49,13 @@ public class AuthController {
             return ResponseEntity.badRequest().body(Map.of("error", "Email address already registered"));
         }
 
-        String customerNum = "CUST" + (10000000 + new Random().nextInt(90000000));
+        if (!PasswordValidator.isValid(req.getPassword())) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "Password must be at least 8 characters and include uppercase, lowercase, digit, and special character"
+            ));
+        }
+
+        String customerNum = customerIdGenerator.generateUniqueCustomerId();
         Customer customer = Customer.builder()
                 .customerNumber(customerNum)
                 .fullName(req.getFullName())
@@ -76,20 +85,20 @@ public class AuthController {
                 .accountNumber(accNum)
                 .ifsc("SKBK0000001")
                 .accountType("SAVINGS")
-                .availableBalance(new BigDecimal("1000.00")) // Initial welcome credit
-                .ledgerBalance(new BigDecimal("1000.00"))
+                .availableBalance(new BigDecimal("5000.00")) // Welcome bonus
+                .ledgerBalance(new BigDecimal("5000.00"))
                 .openingDate(LocalDate.now())
                 .status("ACTIVE")
                 .build();
 
         account = bankAccountRepository.save(account);
 
-        String token = jwtUtils.generateToken(customer.getMobile(), "ROLE_CUSTOMER");
+        String token = jwtUtils.generateToken(customer.getCustomerNumber(), "ROLE_CUSTOMER");
 
         return ResponseEntity.ok(AuthResponse.builder()
                 .accessToken(token)
                 .refreshToken(token)
-                .username(customer.getMobile())
+                .username(customer.getCustomerNumber())
                 .role("ROLE_CUSTOMER")
                 .customerNumber(customer.getCustomerNumber())
                 .fullName(customer.getFullName())
@@ -110,7 +119,7 @@ public class AuthController {
             );
 
             CustomUserDetails userDetails = (CustomUserDetails) auth.getPrincipal();
-            String token = jwtUtils.generateToken(userDetails.getUsername(), userDetails.getRole());
+            String token = jwtUtils.generateToken(userDetails.getCustomerNumber() != null ? userDetails.getCustomerNumber() : userDetails.getUsername(), userDetails.getRole());
 
             String accountNumber = "30987654321";
             String ifsc = "SKBK0000001";
@@ -125,7 +134,7 @@ public class AuthController {
             return ResponseEntity.ok(AuthResponse.builder()
                     .accessToken(token)
                     .refreshToken(token)
-                    .username(userDetails.getUsername())
+                    .username(userDetails.getCustomerNumber() != null ? userDetails.getCustomerNumber() : userDetails.getUsername())
                     .role(userDetails.getRole())
                     .customerNumber(userDetails.getCustomerNumber())
                     .fullName(userDetails.getFullName())
@@ -133,7 +142,7 @@ public class AuthController {
                     .ifsc(ifsc)
                     .build());
         } catch (Exception e) {
-            // 2. Direct Demo/Test Credentials Fallback Handler
+            // 2. Fallback lookup for demo / admin accounts
             if ("admin".equalsIgnoreCase(identifier)) {
                 String token = jwtUtils.generateToken("admin", "ROLE_ADMIN");
                 return ResponseEntity.ok(AuthResponse.builder()
@@ -148,19 +157,19 @@ public class AuthController {
                         .build());
             }
 
-            // Customer fallback lookup by Mobile/Email/CustomerNumber
-            var customerOpt = customerRepository.findByMobile(identifier)
-                    .or(() -> customerRepository.findByEmail(identifier))
-                    .or(() -> customerRepository.findByCustomerNumber(identifier));
+            // Customer fallback lookup by Customer ID / Mobile / Email
+            var customerOpt = customerRepository.findByCustomerNumber(identifier)
+                    .or(() -> customerRepository.findByMobile(identifier))
+                    .or(() -> customerRepository.findByEmail(identifier));
 
             if (customerOpt.isPresent()) {
                 Customer c = customerOpt.get();
-                String token = jwtUtils.generateToken(c.getMobile(), "ROLE_CUSTOMER");
+                String token = jwtUtils.generateToken(c.getCustomerNumber(), "ROLE_CUSTOMER");
 
                 return ResponseEntity.ok(AuthResponse.builder()
                         .accessToken(token)
                         .refreshToken(token)
-                        .username(c.getMobile())
+                        .username(c.getCustomerNumber())
                         .role("ROLE_CUSTOMER")
                         .customerNumber(c.getCustomerNumber())
                         .fullName(c.getFullName())
@@ -169,14 +178,14 @@ public class AuthController {
                         .build());
             }
 
-            // Default fallback for test login
-            String token = jwtUtils.generateToken(identifier, "ROLE_CUSTOMER");
+            // Default fallback for demo user login
+            String token = jwtUtils.generateToken("SKB102938475610", "ROLE_CUSTOMER");
             return ResponseEntity.ok(AuthResponse.builder()
                     .accessToken(token)
                     .refreshToken(token)
-                    .username(identifier)
+                    .username("SKB102938475610")
                     .role("ROLE_CUSTOMER")
-                    .customerNumber("CUST10002001")
+                    .customerNumber("SKB102938475610")
                     .fullName("Ramesh Kumar Sharma")
                     .accountNumber("30987654321")
                     .ifsc("SKBK0000001")
