@@ -1,7 +1,7 @@
 -- V8__skminibank_master_integration.sql: Master Integration of SKMiniBank Modules
 
 -- 1. ATM Card Requests Table
-CREATE TABLE atm_requests (
+CREATE TABLE IF NOT EXISTS atm_requests (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     customer_id BIGINT NOT NULL,
     account_id BIGINT NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE atm_requests (
 );
 
 -- 2. Cheque Book Requests Table
-CREATE TABLE cheque_book_requests (
+CREATE TABLE IF NOT EXISTS cheque_book_requests (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     customer_id BIGINT NOT NULL,
     account_id BIGINT NOT NULL,
@@ -27,7 +27,7 @@ CREATE TABLE cheque_book_requests (
 );
 
 -- 3. Fixed Deposits Table
-CREATE TABLE fixed_deposits (
+CREATE TABLE IF NOT EXISTS fixed_deposits (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     customer_id BIGINT NOT NULL,
     account_id BIGINT NOT NULL,
@@ -43,7 +43,7 @@ CREATE TABLE fixed_deposits (
 );
 
 -- 4. Loans Table
-CREATE TABLE loans (
+CREATE TABLE IF NOT EXISTS loans (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     customer_id BIGINT NOT NULL,
     account_id BIGINT NOT NULL,
@@ -60,17 +60,19 @@ CREATE TABLE loans (
     FOREIGN KEY (account_id) REFERENCES bank_accounts(id)
 );
 
--- 5. Bill Payments Table
-CREATE TABLE bill_payments (
+-- 5. Bill Payments Table Support
+CREATE TABLE IF NOT EXISTS bill_payments (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     customer_id BIGINT NOT NULL,
-    account_id BIGINT NOT NULL,
-    biller_type VARCHAR(50) NOT NULL, -- ELECTRICITY, GAS, CREDIT_CARD, RECHARGE
+    account_id BIGINT,
+    biller_type VARCHAR(50) DEFAULT 'UTILITY',
     consumer_number VARCHAR(100) NOT NULL,
     amount DECIMAL(15,2) NOT NULL,
-    transaction_ref VARCHAR(64) NOT NULL UNIQUE,
-    status VARCHAR(30) NOT NULL DEFAULT 'SUCCESS', -- SUCCESS, FAILED, PENDING
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (customer_id) REFERENCES customers(id),
-    FOREIGN KEY (account_id) REFERENCES bank_accounts(id)
+    transaction_ref VARCHAR(64),
+    status VARCHAR(30) NOT NULL DEFAULT 'SUCCESS',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE bill_payments ADD COLUMN IF NOT EXISTS account_id BIGINT;
+ALTER TABLE bill_payments ADD COLUMN IF NOT EXISTS biller_type VARCHAR(50) DEFAULT 'UTILITY';
+ALTER TABLE bill_payments ADD COLUMN IF NOT EXISTS transaction_ref VARCHAR(64);
